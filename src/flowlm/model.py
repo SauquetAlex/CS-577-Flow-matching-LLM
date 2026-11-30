@@ -6,8 +6,6 @@ tower + MTP head). We take only its ``text_config`` and build
 their checkpoint weights are skipped at load time.
 """
 
-from typing import Any
-
 import torch
 from transformers import AutoConfig, AutoTokenizer, PreTrainedTokenizerBase
 from transformers.models.qwen3_5 import Qwen3_5ForCausalLM, Qwen3_5TextConfig
@@ -42,24 +40,6 @@ def load_text_model(
     if not isinstance(tokenizer, PreTrainedTokenizerBase):
         raise TypeError(f"no tokenizer found for {name}")
     return model, tokenizer
-
-
-def config_summary(config: Qwen3_5TextConfig) -> dict[str, Any]:
-    """The config fields we depend on downstream."""
-    # Optional in the config's type hints, but always filled in by __post_init__.
-    layer_types, rope = config.layer_types, config.rope_parameters
-    if layer_types is None or rope is None:
-        raise ValueError("config is missing layer_types or rope_parameters")
-    return {
-        "model_type": config.model_type,
-        "hidden_size": config.hidden_size,
-        "num_hidden_layers": config.num_hidden_layers,
-        "layer_types": list(layer_types),
-        "tie_word_embeddings": config.tie_word_embeddings,
-        "vocab_size": config.vocab_size,
-        "rope_parameters": dict(rope),
-        "max_position_embeddings": config.max_position_embeddings,
-    }
 
 
 @torch.no_grad()

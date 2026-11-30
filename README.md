@@ -16,13 +16,6 @@ We use [`Qwen/Qwen3.5-0.8B-Base`](https://huggingface.co/Qwen/Qwen3.5-0.8B-Base)
 
 The first load downloads ~1.75 GB from the Hugging Face Hub into `~/.cache/huggingface/`. No account is needed; setting `HF_TOKEN` only raises the download rate limit.
 
-Quick check (prints the config and greedy-generates 30 tokens):
-
-```bash
-uv run python -m flowlm.inspect_model
-# options: --device <cpu | cuda | cuda:1 | mps | ...>  --prompt "..."  --max-new-tokens 30
-```
-
 From Python:
 
 ```python
@@ -38,7 +31,7 @@ print(greedy_generate(model, tokenizer, "The capital of France is", max_new_toke
 
 Nothing auto-detects hardware. The device is, in order of priority:
 
-1. an explicit `device=` argument / `--device` flag,
+1. an explicit `device=` argument,
 2. the `FLOWLM_DEVICE` environment variable (any string `torch.device` accepts),
 3. `FLOWLM_DEVICE` from a `.env` file,
 4. `cpu`.
@@ -64,7 +57,7 @@ cp .env.example .env
 uv run pytest
 ```
 
-The model tests download the checkpoint on first run and run on `$FLOWLM_DEVICE` (about 25 s on CPU, 5 s on MPS).
+The tests download the checkpoint on first run and use `$FLOWLM_DEVICE`.
 
 ## Before pushing
 
