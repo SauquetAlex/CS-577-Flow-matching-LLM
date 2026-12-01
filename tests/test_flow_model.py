@@ -1,7 +1,9 @@
 import torch
+from torch import nn
+from transformers.models.qwen3_5.modeling_qwen3_5 import Qwen3_5GatedDeltaNet
 
-from flowlm.flow_model import FlowLM, canvas_mask
-from flowlm.model import load_text_model
+from flowlm.flow_model import BackwardDeltaNet, FlowLM, canvas_mask
+from flowlm.model import load_text_config, load_text_model
 
 
 def _grid(rows: list[str]) -> torch.Tensor:
@@ -60,3 +62,29 @@ def test_causal_clean_canvas_reproduces_base_model():
         )
         ref = base.model(input_ids=ids[:, : s + k]).last_hidden_state[:, -k:]
     torch.testing.assert_close(out, model.head(ref), rtol=1e-4, atol=1e-4)
+
+
+def test_backward_deltanet_reads_only_the_noisy_canvas():
+    config = load_text_config()
+    torch.manual_seed(0)
+    # HF types `config` as Qwen3_5Config, but its own decoder passes the text config.
+    deltanet = Qwen3_5GatedDeltaNet(config, layer_idx=0)  # ty: ignore[invalid-argument-type]
+    layer = BackwardDeltaNet(deltanet, k=4)
+    nn.init.normal_(layer.gate)  # nonzero so the backward read shows up
+    layer.active = True
+    # prompt 0..2 | finished 3..6 | finished 7..10 | noisy 11..14
+    x = torch.randn(1, 15, config.hidden_size)
+
+    def changed_when_perturbing(q: int) -> torch.Tensor:
+        x2 = x.clone()
+        x2[0, q] += 1.0
+        with torch.no_grad():
+            return (layer(x2) - layer(x))[0].abs().amax(-1) > 1e-4
+
+    c = changed_when_perturbing(13)  # third token of the noisy canvas
+    assert not c[:11].any()  # nothing before the noisy canvas
+    assert c[11:].all()  # its earlier tokens too: read backward
+
+    c = changed_when_perturbing(9)  # third token of a finished canvas
+    assert not c[:9].any()  # finished canvases are read forward only
+    assert c[9:].all()
