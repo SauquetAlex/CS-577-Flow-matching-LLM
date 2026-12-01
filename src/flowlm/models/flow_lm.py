@@ -29,6 +29,7 @@ class FlowLM(nn.Module):
         k: int,
         bidirectional: bool,
         deltanet_backward: bool = False,
+        noise_scale: float = 8.0,
         head_init_std: float = 1e-4,
     ):
         """``head_init_std``: the head starts random but near 0. Final hidden
@@ -52,10 +53,24 @@ class FlowLM(nn.Module):
         # E is both the input table and the flow target, so it stays fixed.
         # (The LM head is the same tensor, so it is frozen too; we don't use it.)
         param.requires_grad_(False)
-        # Flow noise X_0 ~ N(0, noise_std^2 I), with noise_std the spread of E's
-        # entries, so noise and E[y] have the same scale (both norms ~0.6 for
-        # 0.8B). With std 1 the canvas would be pure noise until t ~ 0.98.
-        self.noise_std = param.detach().float().std().item()
+        # Flow noise X_0 ~ N(0, noise_std^2 I), noise_std = noise_scale * std(E).
+        # The default 8 makes the noisy canvas reveal its tokens (nearest
+        # embedding) about half the time at t = 0.5, as measured by
+        # flowlm.tools.calibrate_noise on 0.8B; rerun it for other models.
+        self.embed_std = param.detach().float().std().item()
+        self.noise_std = noise_scale * self.embed_std
+
+    def scale_input(self, x_t: torch.Tensor, t: torch.Tensor) -> torch.Tensor:
+        """Rescale the noisy canvas to the size of a token embedding (EDM's c_in).
+
+        X_t = t E[y] + (1 - t) X_0 has per-entry std sqrt(t^2 s_E^2 + (1-t)^2
+        s_n^2), up to ~8x an embedding's at t = 0. Layer 0 only ever saw
+        embeddings, so it reads X_t scaled to std s_E at every t. The flow and
+        the target are unchanged; this only normalizes what the network reads.
+        """
+        tt = t.float()[:, None, None]
+        std = (tt**2 * self.embed_std**2 + (1 - tt) ** 2 * self.noise_std**2).sqrt()
+        return x_t * (self.embed_std / std).to(x_t.dtype)
 
     @property
     def embed(self) -> nn.Embedding:
@@ -76,7 +91,7 @@ class FlowLM(nn.Module):
         x_t: ``(B, K, d)`` noisy canvas.  t: ``(B,)`` flow time.
         Returns ``(B, K, d)``.
         """
-        canvas_in = x_t + self.time_embed(t)[:, None, :]
+        canvas_in = self.scale_input(x_t, t) + self.time_embed(t)[:, None, :]
         inputs = torch.cat([self.embed(context), canvas_in], dim=1)
         mask = canvas_mask(
             prompt_len, inputs.shape[1], self.k, self.bidirectional, inputs.device

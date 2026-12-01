@@ -35,6 +35,7 @@ class TrainConfig:
     window_len: int = 32768  # max prompt + canvases + noisy canvas
     tokens_per_batch: int = 32768
     t_dist: str = "logit_normal"  # or "uniform"
+    noise_scale: float = 8.0  # noise std = noise_scale * std(E)
     lr: float = 1e-5
     warmup_steps: int = 100  # linear LR warmup from 0
     steps: int = 1000
@@ -54,7 +55,9 @@ def train(cfg: TrainConfig) -> FlowLM:
     base, tok = load_text_model(
         cfg.model, device=cfg.device, dtype=getattr(torch, cfg.dtype)
     )
-    model = FlowLM(base, cfg.k, cfg.bidirectional, cfg.deltanet_backward).train()
+    model = FlowLM(
+        base, cfg.k, cfg.bidirectional, cfg.deltanet_backward, cfg.noise_scale
+    ).train()
     stream = tokenize_to_stream(openwebtext(cfg.shard, cfg.num_docs), tok)
     params = [p for p in model.parameters() if p.requires_grad]  # E excluded
     opt = torch.optim.AdamW(params, lr=cfg.lr)

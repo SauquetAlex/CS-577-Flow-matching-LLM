@@ -1,7 +1,7 @@
 """Flow-matching loss on one batch.
 
 Sample a flow time t per sequence and noise X_0 ~ N(0, s^2 I) with
-s = ``model.noise_std`` (the spread of E), build
+s = ``model.noise_std`` (a multiple of std(E)), build
 ``X_t = t X_1 + (1 - t) X_0`` with ``X_1 = E[canvas tokens]``, and regress the
 model's prediction onto ``X_1``: ``|| X1_hat - X_1 ||^2``.
 """
