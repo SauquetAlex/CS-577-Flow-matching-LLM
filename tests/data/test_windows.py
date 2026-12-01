@@ -1,6 +1,6 @@
 import torch
 
-from flowlm.windows import canvas_targets, num_canvases, sample_windows
+from flowlm.data.windows import canvas_targets, num_canvases, sample_windows
 
 
 def test_canvases_tile_the_window_after_the_prompt():

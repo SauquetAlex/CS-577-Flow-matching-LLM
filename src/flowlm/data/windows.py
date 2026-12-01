@@ -1,7 +1,7 @@
 """Training windows and canvases from a 1-D token stream.
 
 A training example is a window of ``window_len`` consecutive tokens starting at a
-random offset in the stream (any source; see ``flowlm.sources``). The first ``p``
+random offset in the stream (any source; see ``flowlm.data.sources``). The first ``p``
 tokens (random, ``0 <= p < K``) are the initial prompt, and canvases of ``K``
 tokens tile the rest: canvas ``j`` covers ``[p + j*K, p + (j+1)*K)``. Every
 window has the same number of canvases, ``(window_len - K + 1) // K``; leftover

@@ -1,7 +1,9 @@
 import pytest
 import torch
 
-from flowlm.model import load_text_model
+from flowlm.models.base import load_text_model
+
+pytestmark = pytest.mark.slow  # downloads the 0.8B model
 
 
 @pytest.fixture(scope="module")

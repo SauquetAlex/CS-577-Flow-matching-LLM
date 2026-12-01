@@ -27,3 +27,6 @@ jobs:
       - name: Type check
         run: uv run ty check
         continue-on-error: true
+
+      - name: Tests (fast; no model download)
+        run: uv run pytest

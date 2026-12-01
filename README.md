@@ -20,7 +20,7 @@ From Python:
 
 ```python
 import torch
-from flowlm.model import load_text_model, greedy_generate
+from flowlm.models.base import load_text_model, greedy_generate
 
 # device defaults to $FLOWLM_DEVICE (see below); or pass device="cuda" / "mps" / ...
 model, tokenizer = load_text_model(dtype=torch.float32)
@@ -51,18 +51,33 @@ cp .env.example .env
 
 `transformers` will warn that the Gated DeltaNet layers are using its pure-PyTorch fallback because `flash-linear-attention` / `causal_conv1d` are not installed. The output is correct, just slower; we deliberately avoid hardware-specific kernels.
 
+## Code layout
+
+```
+src/flowlm/
+  device.py                 # torch device: argument > $FLOWLM_DEVICE > cpu
+  data/
+    sources.py              # any HF dataset (OpenWebText preset) -> EOS-joined token stream
+    windows.py              # random windows of the stream
+  models/
+    base.py                 # load Qwen3.5 as a text-only causal LM
+    flow_lm.py              # FlowLM: base model + time embedding + output head
+    canvas_mask.py          # block attention mask (bidirectional switch)
+    time_embedding.py       # e(t): sin/cos -> MLP, zero-initialized output
+    backward_deltanet.py    # optional right-to-left DeltaNet read of the noisy canvas
+```
+
 ## Running tests
 
 ```bash
-uv run pytest
+uv run pytest          # fast tests: tiny random model, no download (what CI runs)
+uv run pytest --slow   # also the slow ones: pretrained 0.8B model
 ```
-
-The tests download the checkpoint on first run and use `$FLOWLM_DEVICE`.
 
 ## Before pushing
 
-Use these checks locally for formatting and linting before pushing. Note that GitHub CI runs the same checks on every pull request, and PRs can’t be merged until they pass.
+Use these checks locally before pushing. GitHub CI runs the same checks (and the fast tests) on every pull request, and PRs can’t be merged until they pass.
 
 ```bash
-uv run ruff check . && uv run ruff format --check . && uv run ty check
+uv run ruff check . && uv run ruff format --check . && uv run ty check && uv run pytest
 ```

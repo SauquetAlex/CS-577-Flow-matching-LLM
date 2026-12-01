@@ -2,7 +2,7 @@
 
 ``load_text`` takes any Hugging Face dataset (Hub repo or local files) with a
 text column. ``tokenize_to_stream`` joins its documents into a 1-D tensor of
-ids separated by EOS, which ``flowlm.windows`` then samples from. Presets like
+ids separated by EOS, which ``flowlm.data.windows`` then samples from. Presets like
 ``openwebtext`` are just arguments to ``load_text``.
 """
 
