@@ -52,6 +52,10 @@ class FlowLM(nn.Module):
         # E is both the input table and the flow target, so it stays fixed.
         # (The LM head is the same tensor, so it is frozen too; we don't use it.)
         param.requires_grad_(False)
+        # Flow noise X_0 ~ N(0, noise_std^2 I), with noise_std the spread of E's
+        # entries, so noise and E[y] have the same scale (both norms ~0.6 for
+        # 0.8B). With std 1 the canvas would be pure noise until t ~ 0.98.
+        self.noise_std = param.detach().float().std().item()
 
     @property
     def embed(self) -> nn.Embedding:

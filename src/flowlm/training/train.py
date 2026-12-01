@@ -27,6 +27,7 @@ from flowlm.training.loss import flow_loss
 class TrainConfig:
     model: str = DEFAULT_MODEL
     device: str | None = None  # None: $FLOWLM_DEVICE or cpu
+    dtype: str = "float32"  # or "bfloat16": half the memory, coarser updates
     k: int = 16
     bidirectional: bool = False
     deltanet_backward: bool = False
@@ -37,6 +38,7 @@ class TrainConfig:
     steps: int = 1000
     log_every: int = 10
     save_every: int = 0  # 0: only at the end
+    no_save: bool = False  # skip checkpoints (e.g. smoke tests)
     out_dir: str = "checkpoints/run"
     shard: int = 0
     num_docs: int | None = None  # None: whole shard
@@ -46,7 +48,9 @@ class TrainConfig:
 def train(cfg: TrainConfig) -> FlowLM:
     torch.manual_seed(cfg.seed)
     gen = torch.Generator().manual_seed(cfg.seed)
-    base, tok = load_text_model(cfg.model, device=cfg.device)
+    base, tok = load_text_model(
+        cfg.model, device=cfg.device, dtype=getattr(torch, cfg.dtype)
+    )
     model = FlowLM(base, cfg.k, cfg.bidirectional, cfg.deltanet_backward).train()
     stream = tokenize_to_stream(openwebtext(cfg.shard, cfg.num_docs), tok)
     params = [p for p in model.parameters() if p.requires_grad]  # E excluded
@@ -70,13 +74,18 @@ def train(cfg: TrainConfig) -> FlowLM:
         seen += context.numel() + canvas.numel()
         if step % cfg.log_every == 0 or step == 1:
             rate = seen / (time.time() - t0)
+            mem = ""
+            if base.device.type != "cpu":
+                peak = torch.accelerator.max_memory_allocated(base.device) / 1e9
+                mem = f" | peak mem {peak:.1f} GB"
             print(
                 f"step {step} loss {loss.item():.3e} "
                 f"batch {tuple(canvas.shape[:1])} len {context.shape[1] + cfg.k} "
-                f"{rate:,.0f} tok/s",
+                f"{rate:,.0f} tok/s{mem}",
                 flush=True,
             )
-        if (cfg.save_every and step % cfg.save_every == 0) or step == cfg.steps:
+        save = (cfg.save_every and step % cfg.save_every == 0) or step == cfg.steps
+        if save and not cfg.no_save:
             out.mkdir(parents=True, exist_ok=True)
             torch.save(
                 {"config": asdict(cfg), "step": step, "model": model.state_dict()},
