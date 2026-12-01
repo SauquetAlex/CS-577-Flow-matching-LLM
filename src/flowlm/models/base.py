@@ -24,6 +24,13 @@ def load_text_config(name: str = DEFAULT_MODEL) -> Qwen3_5TextConfig:
     return text_config
 
 
+def load_tokenizer(name: str = DEFAULT_MODEL) -> PreTrainedTokenizerBase:
+    tokenizer = AutoTokenizer.from_pretrained(name)
+    if not isinstance(tokenizer, PreTrainedTokenizerBase):
+        raise TypeError(f"no tokenizer found for {name}")
+    return tokenizer
+
+
 def load_text_model(
     name: str = DEFAULT_MODEL,
     device: str | torch.device | None = None,
@@ -36,10 +43,7 @@ def load_text_model(
     config = load_text_config(name)
     model = Qwen3_5ForCausalLM.from_pretrained(name, config=config, dtype=dtype)
     model.to(resolve_device(device)).eval()
-    tokenizer = AutoTokenizer.from_pretrained(name)
-    if not isinstance(tokenizer, PreTrainedTokenizerBase):
-        raise TypeError(f"no tokenizer found for {name}")
-    return model, tokenizer
+    return model, load_tokenizer(name)
 
 
 @torch.no_grad()
