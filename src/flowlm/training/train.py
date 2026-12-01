@@ -21,6 +21,7 @@ from flowlm.data.windows import sample_batch
 from flowlm.models.base import DEFAULT_MODEL, load_text_model
 from flowlm.models.flow_lm import FlowLM
 from flowlm.training.loss import flow_loss
+from flowlm.training.metrics import evaluate_at_t
 
 
 @dataclass
@@ -35,8 +36,10 @@ class TrainConfig:
     tokens_per_batch: int = 32768
     t_dist: str = "logit_normal"  # or "uniform"
     lr: float = 1e-5
+    warmup_steps: int = 100  # linear LR warmup from 0
     steps: int = 1000
     log_every: int = 10
+    eval_tokens: int = 4096  # size of the fixed diagnostics batch
     save_every: int = 0  # 0: only at the end
     no_save: bool = False  # skip checkpoints (e.g. smoke tests)
     out_dir: str = "checkpoints/run"
@@ -55,10 +58,20 @@ def train(cfg: TrainConfig) -> FlowLM:
     stream = tokenize_to_stream(openwebtext(cfg.shard, cfg.num_docs), tok)
     params = [p for p in model.parameters() if p.requires_grad]  # E excluded
     opt = torch.optim.AdamW(params, lr=cfg.lr)
+    warmup = max(1, cfg.warmup_steps)
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / warmup))
     out = Path(cfg.out_dir)
     print(
         f"trainable params: {sum(p.numel() for p in params):,}; stream: {len(stream):,}"
     )
+
+    # Fixed batch for diagnostics, so log lines are comparable across steps.
+    eval_gen = torch.Generator().manual_seed(cfg.seed + 1)
+    eval_ctx, eval_p, eval_canvas = sample_batch(
+        stream, cfg.k, cfg.window_len, cfg.eval_tokens, eval_gen
+    )
+    eval_ctx, eval_canvas = eval_ctx.to(base.device), eval_canvas.to(base.device)
+    print(f"eval batch: {tuple(eval_canvas.shape)} canvas tokens")
 
     t0, seen = time.time(), 0
     for step in range(1, cfg.steps + 1):
@@ -71,6 +84,7 @@ def train(cfg: TrainConfig) -> FlowLM:
         loss.backward()
         torch.nn.utils.clip_grad_norm_(params, 1.0)
         opt.step()
+        sched.step()
         seen += context.numel() + canvas.numel()
         if step % cfg.log_every == 0 or step == 1:
             rate = seen / (time.time() - t0)
@@ -84,6 +98,8 @@ def train(cfg: TrainConfig) -> FlowLM:
                 f"{rate:,.0f} tok/s{mem}",
                 flush=True,
             )
+            diag = evaluate_at_t(model, eval_ctx, eval_p, eval_canvas, tok)
+            print(f"  eval {diag}", flush=True)
         save = (cfg.save_every and step % cfg.save_every == 0) or step == cfg.steps
         if save and not cfg.no_save:
             out.mkdir(parents=True, exist_ok=True)
