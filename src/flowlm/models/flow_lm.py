@@ -9,11 +9,16 @@ The noisy canvas enters as ``X_t + e(t)``. The head maps the final hidden states
 at the K canvas positions to the prediction ``X1_hat`` of ``E[canvas tokens]``.
 
 Attention uses ``canvas_mask``; with ``deltanet_backward`` the DeltaNet layers
-also read the noisy canvas right to left (``BackwardDeltaNet``).
+also read the noisy canvas right to left (``BackwardDeltaNet``). For generation,
+``prefill`` reads finished text into a cache and ``denoise`` predicts a noisy
+canvas on top of it.
 """
+
+import copy
 
 import torch
 from torch import nn
+from transformers import DynamicCache
 from transformers.models.qwen3_5 import Qwen3_5ForCausalLM
 from transformers.models.qwen3_5.modeling_qwen3_5 import Qwen3_5GatedDeltaNet
 
@@ -83,7 +88,7 @@ class FlowLM(nn.Module):
         x_t: torch.Tensor,
         t: torch.Tensor,
     ) -> torch.Tensor:
-        """Predict ``X1_hat`` for the noisy canvas.
+        """Predict ``X1_hat`` for the noisy canvas (training; no cache).
 
         context: ``(B, S)`` token ids, the prompt then finished canvases
             (``S - prompt_len`` must be a multiple of K).
@@ -91,25 +96,66 @@ class FlowLM(nn.Module):
         x_t: ``(B, K, d)`` noisy canvas.  t: ``(B,)`` flow time.
         Returns ``(B, K, d)``.
         """
-        canvas_in = self.scale_input(x_t, t) + self.time_embed(t)[:, None, :]
-        inputs = torch.cat([self.embed(context), canvas_in], dim=1)
-        mask = canvas_mask(
-            prompt_len, inputs.shape[1], self.k, self.bidirectional, inputs.device
+        inputs = torch.cat([self.embed(context), self.canvas_input(x_t, t)], dim=1)
+        hidden = self._run(inputs, prompt_len, cache=None, noisy_canvas=True)
+        return self.head(hidden[:, -self.k :])
+
+    def prefill(
+        self, tokens: torch.Tensor, prompt_len: int, cache: DynamicCache
+    ) -> None:
+        """Read finished text (prompt and/or canvases) into ``cache``, in place."""
+        self._run(self.embed(tokens), prompt_len, cache, noisy_canvas=False)
+
+    def denoise(
+        self, cache: DynamicCache, prompt_len: int, x_t: torch.Tensor, t: torch.Tensor
+    ) -> torch.Tensor:
+        """``forward`` for a noisy canvas on top of a cached context.
+
+        Runs on a copy of ``cache``: the DeltaNet state cannot be rolled back, and
+        every Euler step must see the same context.
+        """
+        hidden = self._run(
+            self.canvas_input(x_t, t),
+            prompt_len,
+            copy.deepcopy(cache),
+            noisy_canvas=True,
         )
+        return self.head(hidden)
+
+    def canvas_input(self, x_t: torch.Tensor, t: torch.Tensor) -> torch.Tensor:
+        """What layer 0 reads at the noisy canvas: rescaled X_t plus e(t)."""
+        return self.scale_input(x_t, t) + self.time_embed(t)[:, None, :]
+
+    def _run(
+        self,
+        inputs: torch.Tensor,
+        prompt_len: int,
+        cache: DynamicCache | None,
+        noisy_canvas: bool,
+    ) -> torch.Tensor:
+        """Final hidden states for ``inputs`` (B, Q, d), after the cached positions.
+
+        The attention mask is the rows of ``canvas_mask`` for the new positions.
+        With ``noisy_canvas`` the last K inputs are the noisy canvas, which the
+        optional backward DeltaNet read also covers.
+        """
+        past = cache.get_seq_length() if cache is not None else 0
+        total = past + inputs.shape[1]
+        mask = canvas_mask(prompt_len, total, self.k, self.bidirectional, inputs.device)
         backward = [m for m in self.base.modules() if isinstance(m, BackwardDeltaNet)]
         for m in backward:
-            m.active = True  # the last K positions are the noisy canvas
+            m.active = noisy_canvas
         try:
-            hidden = self.base.model(
+            return self.base.model(
                 inputs_embeds=inputs,
                 # Custom mask for the attention layers; DeltaNet layers need none.
                 attention_mask={
-                    "full_attention": mask[None, None],
+                    "full_attention": mask[None, None, past:],
                     "linear_attention": None,
                 },
-                use_cache=False,
+                past_key_values=cache,
+                use_cache=cache is not None,
             ).last_hidden_state
         finally:
             for m in backward:
                 m.active = False
-        return self.head(hidden[:, -self.k :])
