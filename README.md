@@ -58,20 +58,32 @@ src/flowlm/
   device.py                 # torch device: argument > $FLOWLM_DEVICE > cpu
   data/
     sources.py              # any HF dataset (OpenWebText preset) -> EOS-joined token stream
-    windows.py              # random windows of the stream
+    windows.py              # training batches: [prompt][finished canvases][noisy canvas]
   models/
     base.py                 # load Qwen3.5 as a text-only causal LM
     flow_lm.py              # FlowLM: base model + time embedding + output head
     canvas_mask.py          # block attention mask (bidirectional switch)
     time_embedding.py       # e(t): sin/cos -> MLP, zero-initialized output
     backward_deltanet.py    # optional right-to-left DeltaNet read of the noisy canvas
+  training/
+    loss.py                 # flow-matching loss: X_t = t E[y] + (1 - t) X_0, MSE to E[y]
+    train.py                # training loop + CLI
 ```
+
+## Training
+
+```bash
+uv run python -m flowlm.training.train --steps 100 --window-len 512 --tokens-per-batch 2048 \
+    [--bidirectional] [--deltanet-backward]
+```
+
+Full fine-tuning of the 0.8B model in float32 needs ~13 GB for weights, gradients and AdamW state before activations, so real runs need a GPU.
 
 ## Running tests
 
 ```bash
 uv run pytest          # fast tests: tiny random model, no download (what CI runs)
-uv run pytest --slow   # also the slow ones: pretrained 0.8B model
+uv run pytest --slow   # also the slow ones: pretrained 0.8B model, short training
 ```
 
 ## Before pushing
