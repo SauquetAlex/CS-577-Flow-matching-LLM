@@ -25,30 +25,52 @@ def evaluate_at_t(
     canvas: torch.Tensor,
     tokenizer: PreTrainedTokenizerBase,
     seed: int = 0,
-) -> str:
-    """One log line summarizing the model at each t in ``EVAL_TS``."""
+) -> dict:
+    """Metrics at each t in ``EVAL_TS``: ``{"per_t": [{"t", "loss_ratio", "acc",
+    "input_acc", "top_token", "top_share"}, ...]}``.
+
+    ``input_acc`` is None at t = 0; ``top_token``/``top_share`` are None at t > 0.
+    """
     e = model.embed.weight
     table = e[: len(tokenizer)]  # real tokens (E has padding rows past them)
     x1 = model.embed(canvas)
     zero_loss = x1.float().pow(2).mean()
     noise = torch.randn(x1.shape, generator=torch.Generator().manual_seed(seed))
     x0 = model.noise_std * noise.to(x1)
-    parts = []
+    per_t = []
     for t in EVAL_TS:
         x_t = t * x1 + (1 - t) * x0
         tt = torch.full((canvas.shape[0],), t, device=e.device, dtype=e.dtype)
         pred = model(context, prompt_len, x_t, tt)
-        ratio = (pred - x1).float().pow(2).mean() / zero_loss
         decoded = nearest_tokens(pred, table)
-        acc = (decoded == canvas).float().mean()
-        part = f"t={t}: loss x{ratio:.2f} acc {acc:.1%}"
+        row = {
+            "t": t,
+            "loss_ratio": ((pred - x1).float().pow(2).mean() / zero_loss).item(),
+            "acc": (decoded == canvas).float().mean().item(),
+            "input_acc": None,
+            "top_token": None,
+            "top_share": None,
+        }
         if t > 0:
-            base = (nearest_tokens(x_t / t, table) == canvas).float().mean()
-            part += f" (input {base:.1%})"
+            base = nearest_tokens(x_t / t, table) == canvas
+            row["input_acc"] = base.float().mean().item()
         else:
             flat = decoded.flatten().cpu()  # small; torch.mode isn't on every device
             top = flat.mode().values
-            share = (flat == top).float().mean()
-            part += f" top token {tokenizer.decode(top)!r} ({share:.0%})"
+            row["top_token"] = tokenizer.decode(top)
+            row["top_share"] = (flat == top).float().mean().item()
+        per_t.append(row)
+    return {"per_t": per_t}
+
+
+def format_eval(d: dict) -> str:
+    """The one-line stdout summary of ``evaluate_at_t``'s result."""
+    parts = []
+    for r in d["per_t"]:
+        part = f"t={r['t']}: loss x{r['loss_ratio']:.2f} acc {r['acc']:.1%}"
+        if r["input_acc"] is not None:
+            part += f" (input {r['input_acc']:.1%})"
+        else:
+            part += f" top token {r['top_token']!r} ({r['top_share']:.0%})"
         parts.append(part)
     return " | ".join(parts)

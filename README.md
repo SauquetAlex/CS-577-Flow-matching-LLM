@@ -68,6 +68,9 @@ src/flowlm/
   training/
     loss.py                 # flow-matching loss: X_t = t E[y] + (1 - t) X_0, MSE to E[y]
     train.py                # training loop + CLI
+  eval/                     # quality metrics M1-M4 vs base Qwen (see run_eval.py)
+  tools/
+    ablate.py               # ablation grid: one training run + eval per row
 ```
 
 ## Training
@@ -92,4 +95,23 @@ Use these checks locally before pushing. GitHub CI runs the same checks (and the
 
 ```bash
 uv run ruff check . && uv run ruff format --check . && uv run ty check && uv run pytest
+```
+
+## Ablations and evaluation
+
+```bash
+uv run python -m flowlm.tools.ablate --phase all --best auto   # train + evaluate each run into runs/<id>/
+uv run python -m flowlm.eval.run_eval --base                    # base Qwen reference (or --ckpt runs/<id>)
+uv run python -m flowlm.eval.aggregate                          # runs/*/eval.json -> summary + figs
+```
+
+Checkpoints in `runs/` are gitignored. The 0.8B results (10 runs at 2,500 steps, one seed each, plus base Qwen) are kept in `results/ablations-0.8b/`:
+
+```
+results/ablations-0.8b/
+  README.md                 # key: what each run changes, what each column means, findings
+  summary.md, summary.csv   # one row per run: M1 denoising, M2 next-canvas acc, M3 gen PPL, M4 GLUE probes
+  figs/                     # loss, accuracy and PPL curves (PDF)
+  best.json                 # arch run the one-factor runs build on, and the rule that picked it
+  <id>/                     # config.json, train.jsonl (training log), eval*.json
 ```
