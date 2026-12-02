@@ -14,3 +14,11 @@ def nearest_tokens(x: torch.Tensor, table: torch.Tensor) -> torch.Tensor:
     # ||x - e||^2 = ||x||^2 - 2 x.e + ||e||^2; ||x||^2 is the same for every e.
     scores = 2 * x @ table.T - table.pow(2).sum(-1)
     return scores.argmax(-1)
+
+
+def decode_vocab(tokenizer) -> int:
+    """How many leading rows of E to decode to: the text tokens, plus EOS when it
+    directly follows them (Qwen: id 248044). The special tokens after it never
+    occur in training text."""
+    n = getattr(tokenizer, "vocab_size", None) or len(tokenizer)
+    return n + 1 if tokenizer.eos_token_id == n else n
