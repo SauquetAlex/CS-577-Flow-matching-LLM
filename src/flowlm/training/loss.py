@@ -2,13 +2,15 @@
 
 Sample a flow time t per sequence and noise X_0 ~ N(0, s^2 I) with
 s = ``model.noise_std`` (a multiple of std(E)), build
-``X_t = t X_1 + (1 - t) X_0`` with ``X_1 = E[canvas tokens]``, and regress the
-model's prediction onto ``X_1``: ``|| X1_hat - X_1 ||^2``.
+``X_t = t X_1 + (1 - t) X_0`` with ``X_1 = E[canvas tokens]``. The linear head
+regresses onto ``X_1`` (``|| X1_hat - X_1 ||^2``); the LM head is trained with CE
+on the canvas tokens. Both are minimized by the same ``X1_hat = E[X_1 | X_t]``.
 """
 
 import torch
 
 from flowlm.models.flow_lm import FlowLM
+from flowlm.models.lm_head import cross_entropy
 
 
 def sample_t(
@@ -40,4 +42,7 @@ def flow_loss(
     x0 = model.noise_std * torch.randn(x1.shape, generator=generator).to(x1)
     tt = t[:, None, None]
     x_t = tt * x1 + (1 - tt) * x0
+    if model.output == "lm_head":
+        hidden = model.canvas_hidden(context, prompt_len, x_t, t)
+        return cross_entropy(hidden, model.token_table, canvas)
     return (model(context, prompt_len, x_t, t) - x1).float().pow(2).mean()

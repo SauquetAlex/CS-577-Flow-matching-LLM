@@ -174,17 +174,18 @@ def evaluate_base(
     metrics: tuple[str, ...] = ALL_METRICS,
     dtype: str = "float32",
     device: str | None = None,
+    model: str = DEFAULT_MODEL,
     **kwargs,
 ) -> dict:
     """Evaluate the untouched Qwen into ``<runs_dir>/base/eval.json``."""
     result = evaluate(
-        lambda: load_text_model(DEFAULT_MODEL, device, getattr(torch, dtype)),
+        lambda: load_text_model(model, device, getattr(torch, dtype)),
         metrics,
         quick,
         device=device,
         **kwargs,
     )
-    result["meta"].update(model=DEFAULT_MODEL, dtype=dtype)
+    result["meta"].update(model=model, dtype=dtype)
     return _write(result, eval_path(Path(runs_dir) / "base", quick))
 
 
@@ -220,13 +221,22 @@ def main() -> None:
     p.add_argument("--metrics", default=",".join(ALL_METRICS))
     p.add_argument("--quick", action="store_true")
     p.add_argument("--runs-dir", default="runs")
+    p.add_argument("--model", default=DEFAULT_MODEL, help="base model only")
     p.add_argument("--dtype", default="float32", help="base model only")
     p.add_argument("--device", default=None)
     a = p.parse_args()
     metrics = tuple(m for m in a.metrics.split(",") if m)
     cache = Path(a.runs_dir) / "eval_cache"
     if a.base:
-        evaluate_base(a.runs_dir, a.quick, metrics, a.dtype, a.device, cache_dir=cache)
+        evaluate_base(
+            a.runs_dir,
+            a.quick,
+            metrics,
+            a.dtype,
+            a.device,
+            a.model,
+            cache_dir=cache,
+        )
     else:
         evaluate_checkpoint(a.ckpt, a.quick, metrics, device=a.device, cache_dir=cache)
 

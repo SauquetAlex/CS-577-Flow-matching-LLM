@@ -30,6 +30,8 @@ def load_checkpoint(path: str | Path, device: str | torch.device | None = None):
         cfg["deltanet_backward"],
         cfg["noise_scale"],
         input_rescale=not cfg.get("no_input_rescale", False),
+        output=cfg.get("output", "linear"),
+        vocab_size=len(tok),
     )
     result = model.load_state_dict(ckpt["model"], strict=False)
     missing = set(result.missing_keys) - FROZEN_KEYS

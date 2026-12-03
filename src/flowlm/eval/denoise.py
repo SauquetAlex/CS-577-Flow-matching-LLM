@@ -90,8 +90,8 @@ class Denoise:
             for s in range(0, canvas.shape[0], self.seq_chunk):
                 sl = slice(s, s + self.seq_chunk)
                 tt = torch.full((x_t[sl].shape[0],), t, device=x1.device)
-                pred = self.model(ctx[sl], p, x_t[sl], tt.to(x1))
-                tok = _nearest(pred, self.table)
+                out = self.model.predict(ctx[sl], p, x_t[sl], tt.to(x1))
+                pred, tok = out.x1_hat, self.model.decode(out, len(self.table))
                 mse.append((pred - x1[sl]).float().pow(2).mean((1, 2)).cpu())
                 zero.append(x1[sl].float().pow(2).mean((1, 2)).cpu())
                 acc.append((tok == canvas[sl]).float().mean(1).cpu())

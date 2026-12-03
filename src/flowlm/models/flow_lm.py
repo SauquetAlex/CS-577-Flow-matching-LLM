@@ -6,7 +6,9 @@ Layout ("A"): one sequence per example,
 
 The prompt and finished canvases enter through the frozen token embedding E.
 The noisy canvas enters as ``X_t + e(t)``. The head maps the final hidden states
-at the K canvas positions to the prediction ``X1_hat`` of ``E[canvas tokens]``.
+at the K canvas positions to the prediction ``X1_hat`` of ``E[canvas tokens]``:
+a new linear head (``output="linear"``, trained with MSE), or the pretrained LM
+head (``output="lm_head"``, trained with CE; ``X1_hat = softmax(W h) E``).
 
 Attention uses ``canvas_mask``; with ``deltanet_backward`` the DeltaNet layers
 also read the noisy canvas right to left (``BackwardDeltaNet``). For generation,
@@ -15,6 +17,7 @@ canvas on top of it.
 """
 
 import copy
+from typing import NamedTuple
 
 import torch
 from torch import nn
@@ -24,7 +27,14 @@ from transformers.models.qwen3_5.modeling_qwen3_5 import Qwen3_5GatedDeltaNet
 
 from flowlm.models.backward_deltanet import BackwardDeltaNet
 from flowlm.models.canvas_mask import canvas_mask
+from flowlm.models.decode import nearest_tokens
+from flowlm.models.lm_head import argmax_tokens, expected_embedding
 from flowlm.models.time_embedding import TimeEmbedding
+
+
+class Prediction(NamedTuple):
+    x1_hat: torch.Tensor  # (B, K, d), in embedding space
+    hidden: torch.Tensor  # (B, K, d), final hidden states of the canvas
 
 
 class FlowLM(nn.Module):
@@ -37,12 +47,22 @@ class FlowLM(nn.Module):
         noise_scale: float = 8.0,
         head_init_std: float = 1e-4,
         input_rescale: bool = True,
+        output: str = "linear",
+        vocab_size: int | None = None,
     ):
         """``head_init_std``: the head starts random but near 0. Final hidden
         states have RMS ~4, so outputs start at ~128 * std (~0.013 for 1e-4),
         below the scale of E's entries (~0.02). ``input_rescale=False`` feeds the
-        noisy canvas to layer 0 unscaled (ablation of ``scale_input``)."""
+        noisy canvas to layer 0 unscaled (ablation of ``scale_input``).
+        ``vocab_size`` (lm_head only): number of real tokens, ``len(tokenizer)``;
+        E has untrained padding rows past them."""
         super().__init__()
+        if output not in ("linear", "lm_head"):
+            raise ValueError(f"unknown output {output!r}")
+        if output == "lm_head" and vocab_size is None:
+            raise ValueError("output='lm_head' needs vocab_size")
+        self.output = output
+        self.vocab_size = vocab_size
         self.base = base
         self.k = k
         self.input_rescale = input_rescale
@@ -50,16 +70,17 @@ class FlowLM(nn.Module):
         d = base.config.hidden_size
         param = base.model.embed_tokens.weight
         self.time_embed = TimeEmbedding(d).to(param.device, param.dtype)
-        self.head = nn.Linear(d, d).to(param.device, param.dtype)
-        nn.init.normal_(self.head.weight, std=head_init_std)
-        nn.init.zeros_(self.head.bias)
+        if output == "linear":
+            self.head = nn.Linear(d, d).to(param.device, param.dtype)
+            nn.init.normal_(self.head.weight, std=head_init_std)
+            nn.init.zeros_(self.head.bias)
         if deltanet_backward:
             for layer in base.model.layers:
                 deltanet = getattr(layer, "linear_attn", None)
                 if isinstance(deltanet, Qwen3_5GatedDeltaNet):
                     layer.linear_attn = BackwardDeltaNet(deltanet, k)
         # E is both the input table and the flow target, so it stays fixed.
-        # (The LM head is the same tensor, so it is frozen too; we don't use it.)
+        # (The LM head is the same tensor, so it is frozen too.)
         param.requires_grad_(False)
         # Flow noise X_0 ~ N(0, noise_std^2 I), noise_std = noise_scale * std(E).
         # The default 8 makes the noisy canvas reveal its tokens (nearest
@@ -91,7 +112,7 @@ class FlowLM(nn.Module):
         x_t: torch.Tensor,
         t: torch.Tensor,
     ) -> torch.Tensor:
-        """Predict ``X1_hat`` for the noisy canvas (training; no cache).
+        """Predict ``X1_hat`` for the noisy canvas (no cache).
 
         context: ``(B, S)`` token ids, the prompt then finished canvases
             (``S - prompt_len`` must be a multiple of K).
@@ -99,9 +120,45 @@ class FlowLM(nn.Module):
         x_t: ``(B, K, d)`` noisy canvas.  t: ``(B,)`` flow time.
         Returns ``(B, K, d)``.
         """
+        return self.predict(context, prompt_len, x_t, t).x1_hat
+
+    def predict(
+        self,
+        context: torch.Tensor,
+        prompt_len: int,
+        x_t: torch.Tensor,
+        t: torch.Tensor,
+    ) -> Prediction:
+        return self._predict(self.canvas_hidden(context, prompt_len, x_t, t))
+
+    def canvas_hidden(
+        self,
+        context: torch.Tensor,
+        prompt_len: int,
+        x_t: torch.Tensor,
+        t: torch.Tensor,
+    ) -> torch.Tensor:
+        """Final hidden states ``(B, K, d)`` at the noisy canvas."""
         inputs = torch.cat([self.embed(context), self.canvas_input(x_t, t)], dim=1)
         hidden = self._run(inputs, prompt_len, cache=None, noisy_canvas=True)
-        return self.head(hidden[:, -self.k :])
+        return hidden[:, -self.k :]
+
+    @property
+    def token_table(self) -> torch.Tensor:
+        """Rows of E for the real tokens, shared by the logits and ``X1_hat``."""
+        return self.embed.weight[: self.vocab_size]
+
+    def _predict(self, hidden: torch.Tensor) -> Prediction:
+        if self.output == "lm_head":
+            return Prediction(expected_embedding(hidden, self.token_table), hidden)
+        return Prediction(self.head(hidden), hidden)
+
+    def decode(self, pred: Prediction, vocab_size: int) -> torch.Tensor:
+        """Token ids ``(B, K)``: argmax logits (lm_head, all real tokens), or the
+        nearest of the first ``vocab_size`` embeddings (linear)."""
+        if self.output == "lm_head":
+            return argmax_tokens(pred.hidden, self.token_table)
+        return nearest_tokens(pred.x1_hat, self.embed.weight[:vocab_size])
 
     def prefill(
         self, tokens: torch.Tensor, prompt_len: int, cache: DynamicCache
@@ -111,8 +168,8 @@ class FlowLM(nn.Module):
 
     def denoise(
         self, cache: DynamicCache, prompt_len: int, x_t: torch.Tensor, t: torch.Tensor
-    ) -> torch.Tensor:
-        """``forward`` for a noisy canvas on top of a cached context.
+    ) -> Prediction:
+        """``predict`` for a noisy canvas on top of a cached context.
 
         Runs on a copy of ``cache``: the DeltaNet state cannot be rolled back, and
         every Euler step must see the same context.
@@ -123,7 +180,7 @@ class FlowLM(nn.Module):
             copy.deepcopy(cache),
             noisy_canvas=True,
         )
-        return self.head(hidden)
+        return self._predict(hidden)
 
     def canvas_input(self, x_t: torch.Tensor, t: torch.Tensor) -> torch.Tensor:
         """What layer 0 reads at the noisy canvas: rescaled X_t plus e(t)."""

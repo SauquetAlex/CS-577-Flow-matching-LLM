@@ -1,8 +1,11 @@
 import json
+from dataclasses import replace
 
 import pytest
 import torch
+from transformers.models.qwen3_5 import Qwen3_5ForCausalLM
 
+from flowlm.device import resolve_device
 from flowlm.models.flow_lm import FlowLM
 from flowlm.training import train as train_mod
 from flowlm.training.loss import flow_loss
@@ -89,3 +92,51 @@ def test_new_params_get_their_own_lr_group():
     assert not train_mod.is_new_param(
         "base.model.layers.0.linear_attn.deltanet.in_proj_qkv.weight"
     )
+
+
+@pytest.mark.parametrize("output", ["linear", "lm_head"])
+def test_resume_matches_an_uninterrupted_run(
+    tmp_path, tiny_config, monkeypatch, output
+):
+    stream = torch.randint(0, 64, (4000,), generator=torch.Generator().manual_seed(0))
+
+    def fresh_model(*a, **k):
+        torch.manual_seed(0)
+        base = Qwen3_5ForCausalLM(tiny_config).to(resolve_device())
+        torch.manual_seed(0)
+        return base, StubTokenizer()
+
+    monkeypatch.setattr(train_mod, "load_text_model", fresh_model)
+    monkeypatch.setattr(train_mod, "openwebtext", lambda *a, **k: None)
+    monkeypatch.setattr(train_mod, "tokenize_to_stream", lambda *a, **k: stream)
+    cfg = train_mod.TrainConfig(
+        k=4,
+        window_len=32,
+        tokens_per_batch=128,
+        eval_tokens=64,
+        steps=6,
+        warmup_steps=4,
+        output=output,
+        out_dir=str(tmp_path / "a"),
+    )
+    full = train_mod.train(cfg)
+
+    class CrashError(Exception):
+        pass
+
+    def save_then_crash(*args):
+        real_save(*args)
+        raise CrashError
+
+    real_save = train_mod.save_resume
+    part = replace(cfg, out_dir=str(tmp_path / "b"), resume_every=3, resume=True)
+    monkeypatch.setattr(train_mod, "save_resume", save_then_crash)
+    with pytest.raises(CrashError):
+        train_mod.train(part)  # dies right after saving step 3
+    monkeypatch.setattr(train_mod, "save_resume", real_save)
+    resumed = train_mod.train(part)
+    for (n, p), q in zip(full.named_parameters(), resumed.parameters(), strict=True):
+        torch.testing.assert_close(q, p, msg=n)
+
+    with pytest.raises(SystemExit, match="lr"):
+        train_mod.train(replace(part, lr=1.0))

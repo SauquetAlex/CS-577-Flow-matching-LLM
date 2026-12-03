@@ -41,8 +41,8 @@ def evaluate_at_t(
     for t in EVAL_TS:
         x_t = t * x1 + (1 - t) * x0
         tt = torch.full((canvas.shape[0],), t, device=e.device, dtype=e.dtype)
-        pred = model(context, prompt_len, x_t, tt)
-        decoded = nearest_tokens(pred, table)
+        out = model.predict(context, prompt_len, x_t, tt)
+        pred, decoded = out.x1_hat, model.decode(out, len(tokenizer))
         row = {
             "t": t,
             "loss_ratio": ((pred - x1).float().pow(2).mean() / zero_loss).item(),
