@@ -55,13 +55,15 @@ def generate(
     for _ in range(n_canvases):
         noise = torch.randn((b, k, e.shape[1]), generator=generator)
         x = model.noise_std * noise.to(e)
+        guess = None  # previous X1_hat (used only with self-conditioning)
         for n in range(n_steps):
             t = torch.full((b,), n / n_steps, device=e.device, dtype=e.dtype)
             if cache is not None:
-                pred = model.denoise(cache, prompt_len, x, t)
+                pred = model.denoise(cache, prompt_len, x, t, guess)
             else:
-                pred = model.predict(context, prompt_len, x, t)
-            x = euler_step(x, pred.x1_hat, n, n_steps)
+                pred = model.predict(context, prompt_len, x, t, guess)
+            guess = pred.x1_hat
+            x = euler_step(x, guess, n, n_steps)
         tokens = model.decode(pred, vocab_size)
         out.append(tokens)
         context = torch.cat([context, tokens], dim=1)

@@ -27,7 +27,9 @@ def evaluate_at_t(
     seed: int = 0,
 ) -> dict:
     """Metrics at each t in ``EVAL_TS``: ``{"per_t": [{"t", "loss_ratio", "acc",
-    "input_acc", "top_token", "top_share"}, ...]}``.
+    "input_acc", "top_token", "top_share"}, ...]}``, plus "acc_sc"
+    (accuracy of a second pass that reads the first pass's guess) with
+    self-conditioning.
 
     ``input_acc`` is None at t = 0; ``top_token``/``top_share`` are None at t > 0.
     """
@@ -51,6 +53,10 @@ def evaluate_at_t(
             "top_token": None,
             "top_share": None,
         }
+        if model.self_cond is not None:
+            again = model.predict(context, prompt_len, x_t, tt, pred)
+            hit = model.decode(again, len(tokenizer)) == canvas
+            row["acc_sc"] = hit.float().mean().item()
         if t > 0:
             base = nearest_tokens(x_t / t, table) == canvas
             row["input_acc"] = base.float().mean().item()
@@ -68,6 +74,8 @@ def format_eval(d: dict) -> str:
     parts = []
     for r in d["per_t"]:
         part = f"t={r['t']}: loss x{r['loss_ratio']:.2f} acc {r['acc']:.1%}"
+        if "acc_sc" in r:
+            part += f" sc {r['acc_sc']:.1%}"
         if r["input_acc"] is not None:
             part += f" (input {r['input_acc']:.1%})"
         else:

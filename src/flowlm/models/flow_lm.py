@@ -49,13 +49,16 @@ class FlowLM(nn.Module):
         input_rescale: bool = True,
         output: str = "linear",
         vocab_size: int | None = None,
+        self_cond: bool = False,
     ):
         """``head_init_std``: the head starts random but near 0. Final hidden
         states have RMS ~4, so outputs start at ~128 * std (~0.013 for 1e-4),
         below the scale of E's entries (~0.02). ``input_rescale=False`` feeds the
         noisy canvas to layer 0 unscaled (ablation of ``scale_input``).
         ``vocab_size`` (lm_head only): number of real tokens, ``len(tokenizer)``;
-        E has untrained padding rows past them."""
+        E has untrained padding rows past them.
+        ``self_cond``: the canvas input also gets a linear map, zero at the start,
+        of the previous guess ``X1_hat`` (Analog Bits self-conditioning)."""
         super().__init__()
         if output not in ("linear", "lm_head"):
             raise ValueError(f"unknown output {output!r}")
@@ -74,6 +77,10 @@ class FlowLM(nn.Module):
             self.head = nn.Linear(d, d).to(param.device, param.dtype)
             nn.init.normal_(self.head.weight, std=head_init_std)
             nn.init.zeros_(self.head.bias)
+        self.self_cond = None
+        if self_cond:
+            self.self_cond = nn.Linear(d, d, bias=False).to(param.device, param.dtype)
+            nn.init.zeros_(self.self_cond.weight)
         if deltanet_backward:
             for layer in base.model.layers:
                 deltanet = getattr(layer, "linear_attn", None)
@@ -128,8 +135,10 @@ class FlowLM(nn.Module):
         prompt_len: int,
         x_t: torch.Tensor,
         t: torch.Tensor,
+        guess: torch.Tensor | None = None,
     ) -> Prediction:
-        return self._predict(self.canvas_hidden(context, prompt_len, x_t, t))
+        """``guess``: previous ``X1_hat`` for self-conditioning, if there is one."""
+        return self._predict(self.canvas_hidden(context, prompt_len, x_t, t, guess))
 
     def canvas_hidden(
         self,
@@ -137,9 +146,11 @@ class FlowLM(nn.Module):
         prompt_len: int,
         x_t: torch.Tensor,
         t: torch.Tensor,
+        guess: torch.Tensor | None = None,
     ) -> torch.Tensor:
         """Final hidden states ``(B, K, d)`` at the noisy canvas."""
-        inputs = torch.cat([self.embed(context), self.canvas_input(x_t, t)], dim=1)
+        canvas = self.canvas_input(x_t, t, guess)
+        inputs = torch.cat([self.embed(context), canvas], dim=1)
         hidden = self._run(inputs, prompt_len, cache=None, noisy_canvas=True)
         return hidden[:, -self.k :]
 
@@ -167,7 +178,12 @@ class FlowLM(nn.Module):
         self._run(self.embed(tokens), prompt_len, cache, noisy_canvas=False)
 
     def denoise(
-        self, cache: DynamicCache, prompt_len: int, x_t: torch.Tensor, t: torch.Tensor
+        self,
+        cache: DynamicCache,
+        prompt_len: int,
+        x_t: torch.Tensor,
+        t: torch.Tensor,
+        guess: torch.Tensor | None = None,
     ) -> Prediction:
         """``predict`` for a noisy canvas on top of a cached context.
 
@@ -175,18 +191,24 @@ class FlowLM(nn.Module):
         every Euler step must see the same context.
         """
         hidden = self._run(
-            self.canvas_input(x_t, t),
+            self.canvas_input(x_t, t, guess),
             prompt_len,
             copy.deepcopy(cache),
             noisy_canvas=True,
         )
         return self._predict(hidden)
 
-    def canvas_input(self, x_t: torch.Tensor, t: torch.Tensor) -> torch.Tensor:
-        """What layer 0 reads at the noisy canvas: rescaled X_t plus e(t)."""
+    def canvas_input(
+        self, x_t: torch.Tensor, t: torch.Tensor, guess: torch.Tensor | None = None
+    ) -> torch.Tensor:
+        """What layer 0 reads at the noisy canvas: rescaled X_t plus e(t), plus the
+        mapped previous guess with self-conditioning."""
         if self.input_rescale:
             x_t = self.scale_input(x_t, t)
-        return x_t + self.time_embed(t)[:, None, :]
+        x = x_t + self.time_embed(t)[:, None, :]
+        if self.self_cond is not None and guess is not None:
+            x = x + self.self_cond(guess.to(self.self_cond.weight.dtype))
+        return x
 
     def _run(
         self,

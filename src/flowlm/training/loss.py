@@ -5,6 +5,9 @@ s = ``model.noise_std`` (a multiple of std(E)), build
 ``X_t = t X_1 + (1 - t) X_0`` with ``X_1 = E[canvas tokens]``. The linear head
 regresses onto ``X_1`` (``|| X1_hat - X_1 ||^2``); the LM head is trained with CE
 on the canvas tokens. Both are minimized by the same ``X1_hat = E[X_1 | X_t]``.
+
+With self-conditioning, half of the batches first make a guess ``X1_hat`` without
+gradient, then predict again with that guess as an extra input.
 """
 
 import torch
@@ -42,7 +45,12 @@ def flow_loss(
     x0 = model.noise_std * torch.randn(x1.shape, generator=generator).to(x1)
     tt = t[:, None, None]
     x_t = tt * x1 + (1 - tt) * x0
+    guess = None
+    if model.self_cond is not None and torch.rand((), generator=generator) < 0.5:
+        with torch.no_grad():
+            guess = model.predict(context, prompt_len, x_t, t).x1_hat
     if model.output == "lm_head":
-        hidden = model.canvas_hidden(context, prompt_len, x_t, t)
+        hidden = model.canvas_hidden(context, prompt_len, x_t, t, guess)
         return cross_entropy(hidden, model.token_table, canvas)
-    return (model(context, prompt_len, x_t, t) - x1).float().pow(2).mean()
+    x1_hat = model.predict(context, prompt_len, x_t, t, guess).x1_hat
+    return (x1_hat - x1).float().pow(2).mean()

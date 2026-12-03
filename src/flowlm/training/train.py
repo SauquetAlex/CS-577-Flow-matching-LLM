@@ -44,9 +44,11 @@ class TrainConfig:
     t_std: float = 1.0
     noise_scale: float = 8.0  # noise std = noise_scale * std(E)
     output: str = "linear"  # or "lm_head": pretrained LM head trained with CE
+    self_cond: bool = False  # feed back the previous guess (half of the batches)
+    init_from: str = ""  # start from this model.pt's weights (new optimizer)
     no_input_rescale: bool = False  # feed X_t to layer 0 without the c_in rescale
     lr: float = 1e-5
-    new_param_lr: float = 1e-4  # gate, head, time_embed
+    new_param_lr: float = 1e-4  # gate, head, time_embed, self_cond
     warmup_steps: int = 100  # linear LR warmup from 0
     steps: int = 1000
     log_every: int = 10
@@ -68,7 +70,9 @@ class TrainConfig:
 
 
 def is_new_param(name: str) -> bool:
-    return name.startswith(("head.", "time_embed.")) or name.endswith(".gate")
+    return name.startswith(("head.", "time_embed.", "self_cond.")) or name.endswith(
+        ".gate"
+    )
 
 
 def gate_stats(model: FlowLM) -> tuple[float | None, float | None]:
@@ -137,6 +141,19 @@ def load_resume(path: Path, cfg: TrainConfig, model, opt, sched, gen) -> int:
     return state["step"]
 
 
+def load_init(path: Path, cfg: TrainConfig, model: FlowLM) -> None:
+    """Weights of a finished run's ``model.pt``; only ``self_cond`` may be new."""
+    ckpt = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+    for key in ("model", "k", "noise_scale", "output", "no_input_rescale"):
+        if ckpt["config"][key] != getattr(cfg, key):
+            raise SystemExit(f"{path}: {key} differs from this run's")
+    result = model.load_state_dict(ckpt["model"], strict=False)
+    missing = set(result.missing_keys) - {"self_cond.weight"}
+    if missing or result.unexpected_keys:
+        raise SystemExit(f"{path}: {sorted(missing)}, {result.unexpected_keys}")
+    print(f"initialized from {path} (step {ckpt['step']})", flush=True)
+
+
 def train(cfg: TrainConfig) -> FlowLM:
     torch.manual_seed(cfg.seed)
     gen = torch.Generator().manual_seed(cfg.seed)
@@ -152,7 +169,10 @@ def train(cfg: TrainConfig) -> FlowLM:
         input_rescale=not cfg.no_input_rescale,
         output=cfg.output,
         vocab_size=len(tok),
+        self_cond=cfg.self_cond,
     ).train()
+    if cfg.init_from:
+        load_init(Path(cfg.init_from), cfg, model)
     amp = torch.autocast(base.device.type, torch.bfloat16, enabled=cfg.autocast)
     if cfg.grad_ckpt:
         model.enable_grad_ckpt()
