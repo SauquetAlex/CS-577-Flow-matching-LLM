@@ -1,6 +1,9 @@
-import json, time
+import json
+import time
 from pathlib import Path
+
 import torch
+
 from flowlm.eval import genppl, prompts
 from flowlm.generation.generate import generate
 from flowlm.models.checkpoint import load_checkpoint
@@ -27,7 +30,8 @@ for n, keep in [(1, 16), (16, 4), (32, 16), (64, 16)]:
     sample = genppl.Samples(toks, toks.numel() / (time.time() - t0))
     r = genppl.score_samples(sample, ps, tok, judge)
     results[name], texts[name] = r, toks
-    print(f"\n### {name}: ppl {r['ppl']['mean']:.1f}  entropy {r['entropy']['mean']:.2f}  top {r['top_token']!r}", flush=True)
+    ppl, ent, top = r["ppl"]["mean"], r["entropy"]["mean"], r["top_token"]
+    print(f"\n### {name}: ppl {ppl:.1f}  entropy {ent:.2f}  top {top!r}", flush=True)
     for i in range(2):
         print(f"  TEXT {i}:", tok.decode(toks[i].tolist()), flush=True)
     Path("runs/4b_ce/extra_eval.json").write_text(json.dumps(results, indent=1))
