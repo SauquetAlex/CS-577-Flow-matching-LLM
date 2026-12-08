@@ -36,13 +36,16 @@ class FlowLM(nn.Module):
         deltanet_backward: bool = False,
         noise_scale: float = 8.0,
         head_init_std: float = 1e-4,
+        input_rescale: bool = True,
     ):
         """``head_init_std``: the head starts random but near 0. Final hidden
         states have RMS ~4, so outputs start at ~128 * std (~0.013 for 1e-4),
-        below the scale of E's entries (~0.02)."""
+        below the scale of E's entries (~0.02). ``input_rescale=False`` feeds the
+        noisy canvas to layer 0 unscaled (ablation of ``scale_input``)."""
         super().__init__()
         self.base = base
         self.k = k
+        self.input_rescale = input_rescale
         self.bidirectional = bidirectional
         d = base.config.hidden_size
         param = base.model.embed_tokens.weight
@@ -124,7 +127,9 @@ class FlowLM(nn.Module):
 
     def canvas_input(self, x_t: torch.Tensor, t: torch.Tensor) -> torch.Tensor:
         """What layer 0 reads at the noisy canvas: rescaled X_t plus e(t)."""
-        return self.scale_input(x_t, t) + self.time_embed(t)[:, None, :]
+        if self.input_rescale:
+            x_t = self.scale_input(x_t, t)
+        return x_t + self.time_embed(t)[:, None, :]
 
     def _run(
         self,
@@ -138,6 +143,9 @@ class FlowLM(nn.Module):
         The attention mask is the rows of ``canvas_mask`` for the new positions.
         With ``noisy_canvas`` the last K inputs are the noisy canvas, which the
         optional backward DeltaNet read also covers.
+
+        Under gradient checkpointing, ``backward()`` recomputes layer forwards
+        after this returns, so ``active`` stays set until the next call.
         """
         past = cache.get_seq_length() if cache is not None else 0
         total = past + inputs.shape[1]
@@ -157,5 +165,17 @@ class FlowLM(nn.Module):
                 use_cache=cache is not None,
             ).last_hidden_state
         finally:
-            for m in backward:
-                m.active = False
+            if not self._recompute_later():
+                for m in backward:
+                    m.active = False
+
+    def _recompute_later(self) -> bool:
+        return (
+            self.training
+            and torch.is_grad_enabled()
+            and self.base.is_gradient_checkpointing
+        )
+
+    def enable_grad_ckpt(self) -> None:
+        """Recompute each decoder layer's activations in backward (less memory)."""
+        self.base.gradient_checkpointing_enable({"use_reentrant": False})

@@ -11,11 +11,17 @@ import torch
 from flowlm.models.flow_lm import FlowLM
 
 
-def sample_t(n: int, dist: str, generator: torch.Generator) -> torch.Tensor:
+def sample_t(
+    n: int,
+    dist: str,
+    generator: torch.Generator,
+    t_mean: float = 0.0,
+    t_std: float = 1.0,
+) -> torch.Tensor:
     if dist == "uniform":
         return torch.rand(n, generator=generator)
     if dist == "logit_normal":
-        return torch.randn(n, generator=generator).sigmoid()
+        return (t_mean + t_std * torch.randn(n, generator=generator)).sigmoid()
     raise ValueError(f"unknown t_dist {dist!r}")
 
 
@@ -26,9 +32,11 @@ def flow_loss(
     canvas: torch.Tensor,
     t_dist: str,
     generator: torch.Generator,
+    t_mean: float = 0.0,
+    t_std: float = 1.0,
 ) -> torch.Tensor:
     x1 = model.embed(canvas)  # frozen E: no gradient
-    t = sample_t(x1.shape[0], t_dist, generator).to(x1)
+    t = sample_t(x1.shape[0], t_dist, generator, t_mean, t_std).to(x1)
     x0 = model.noise_std * torch.randn(x1.shape, generator=generator).to(x1)
     tt = t[:, None, None]
     x_t = tt * x1 + (1 - tt) * x0
