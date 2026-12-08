@@ -13,6 +13,7 @@ Usage:
 
 import argparse
 import json
+import os
 import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -42,9 +43,12 @@ class TrainConfig:
     t_mean: float = 0.0  # logit_normal: t = sigmoid(t_mean + t_std * N(0, 1))
     t_std: float = 1.0
     noise_scale: float = 8.0  # noise std = noise_scale * std(E)
+    output: str = "linear"  # or "lm_head": pretrained LM head trained with CE
+    self_cond: bool = False  # feed back the previous guess (half of the batches)
+    init_from: str = ""  # start from this model.pt's weights (new optimizer)
     no_input_rescale: bool = False  # feed X_t to layer 0 without the c_in rescale
     lr: float = 1e-5
-    new_param_lr: float = 1e-4  # gate, head, time_embed
+    new_param_lr: float = 1e-4  # gate, head, time_embed, self_cond
     warmup_steps: int = 100  # linear LR warmup from 0
     steps: int = 1000
     log_every: int = 10
@@ -56,6 +60,8 @@ class TrainConfig:
     autocast: bool = False  # bfloat16 autocast (for float32 weights)
     check_updates: bool = False  # report the fraction of params changed at the end
     save_every: int = 0  # step_{n}.pt (bf16, trainable only); 0: final model.pt only
+    resume_every: int = 0  # overwrite resume.pt (full training state); 0: never
+    resume: bool = False  # continue from out_dir/resume.pt if it exists
     no_save: bool = False  # skip checkpoints (e.g. smoke tests)
     out_dir: str = "checkpoints/run"
     shard: int = 0
@@ -64,7 +70,9 @@ class TrainConfig:
 
 
 def is_new_param(name: str) -> bool:
-    return name.startswith(("head.", "time_embed.")) or name.endswith(".gate")
+    return name.startswith(("head.", "time_embed.", "self_cond.")) or name.endswith(
+        ".gate"
+    )
 
 
 def gate_stats(model: FlowLM) -> tuple[float | None, float | None]:
@@ -88,6 +96,64 @@ def trainable_state(model: FlowLM) -> dict[str, torch.Tensor]:
     }
 
 
+# Settings that may differ between the interrupted run and its continuation.
+RESUME_FREE = {"resume", "resume_every", "save_every", "log_every", "log_jsonl"}
+RESUME_FREE |= {"steps", "no_save", "out_dir", "device", "check_updates"}
+
+
+def save_resume(path: Path, cfg: TrainConfig, step: int, model, opt, sched, gen):
+    """Full training state, written to a temporary file first so that a crash
+    during saving keeps the previous one."""
+    state = {
+        "config": asdict(cfg),
+        "step": step,
+        "model": {
+            n: p.detach() for n, p in model.named_parameters() if p.requires_grad
+        },
+        "opt": opt.state_dict(),
+        "sched": sched.state_dict(),
+        "gen": gen.get_state(),
+    }
+    tmp = path.with_suffix(".tmp")
+    torch.save(state, tmp)
+    os.replace(tmp, path)
+
+
+def load_resume(path: Path, cfg: TrainConfig, model, opt, sched, gen) -> int:
+    """Restore ``save_resume``'s state in place; returns the step it was saved at."""
+    state = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+    changed = [
+        k
+        for k, v in asdict(cfg).items()
+        if k not in RESUME_FREE and state["config"].get(k) != v
+    ]
+    if changed:
+        raise SystemExit(f"{path}: settings differ from the saved run: {changed}")
+    params = {n: p for n, p in model.named_parameters() if p.requires_grad}
+    if params.keys() != state["model"].keys():
+        raise SystemExit(f"{path}: parameters differ from the saved run")
+    with torch.no_grad():
+        for n, p in params.items():
+            p.copy_(state["model"][n])
+    opt.load_state_dict(state["opt"])
+    sched.load_state_dict(state["sched"])
+    gen.set_state(state["gen"])
+    return state["step"]
+
+
+def load_init(path: Path, cfg: TrainConfig, model: FlowLM) -> None:
+    """Weights of a finished run's ``model.pt``; only ``self_cond`` may be new."""
+    ckpt = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+    for key in ("model", "k", "noise_scale", "output", "no_input_rescale"):
+        if ckpt["config"][key] != getattr(cfg, key):
+            raise SystemExit(f"{path}: {key} differs from this run's")
+    result = model.load_state_dict(ckpt["model"], strict=False)
+    missing = set(result.missing_keys) - {"self_cond.weight"}
+    if missing or result.unexpected_keys:
+        raise SystemExit(f"{path}: {sorted(missing)}, {result.unexpected_keys}")
+    print(f"initialized from {path} (step {ckpt['step']})", flush=True)
+
+
 def train(cfg: TrainConfig) -> FlowLM:
     torch.manual_seed(cfg.seed)
     gen = torch.Generator().manual_seed(cfg.seed)
@@ -101,7 +167,12 @@ def train(cfg: TrainConfig) -> FlowLM:
         cfg.deltanet_backward,
         cfg.noise_scale,
         input_rescale=not cfg.no_input_rescale,
+        output=cfg.output,
+        vocab_size=len(tok),
+        self_cond=cfg.self_cond,
     ).train()
+    if cfg.init_from:
+        load_init(Path(cfg.init_from), cfg, model)
     amp = torch.autocast(base.device.type, torch.bfloat16, enabled=cfg.autocast)
     if cfg.grad_ckpt:
         model.enable_grad_ckpt()
@@ -138,9 +209,14 @@ def train(cfg: TrainConfig) -> FlowLM:
     if log_path:
         log_path.parent.mkdir(parents=True, exist_ok=True)
 
+    start, resume_path = 0, out / "resume.pt"
+    if cfg.resume and resume_path.exists():
+        start = load_resume(resume_path, cfg, model, opt, sched, gen)
+        print(f"resumed from {resume_path} at step {start}", flush=True)
+
     t0 = t_last = time.time()
     seen = seen_last = 0
-    for step in range(1, cfg.steps + 1):
+    for step in range(start + 1, cfg.steps + 1):
         context, p, canvas = sample_batch(
             stream, cfg.k, cfg.window_len, cfg.tokens_per_batch, gen
         )
@@ -187,6 +263,9 @@ def train(cfg: TrainConfig) -> FlowLM:
                 with log_path.open("a") as f:
                     f.write(json.dumps(record) + "\n")
             t_last, seen_last = time.time(), seen
+        if cfg.resume_every and step % cfg.resume_every == 0:
+            out.mkdir(parents=True, exist_ok=True)
+            save_resume(resume_path, cfg, step, model, opt, sched, gen)
         final = step == cfg.steps
         periodic = cfg.save_every and step % cfg.save_every == 0
         if (final or periodic) and not cfg.no_save:

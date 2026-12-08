@@ -1,0 +1,128 @@
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 75/426 [00:00<00:00, 558.73it/s]Loading weights:  31%|███       | 132/426 [00:00<00:00, 559.48it/s]Loading weights:  44%|████▍     | 188/426 [00:00<00:00, 554.10it/s]Loading weights:  57%|█████▋    | 244/426 [00:00<00:00, 553.48it/s]Loading weights:  70%|███████   | 300/426 [00:00<00:00, 547.27it/s]Loading weights:  83%|████████▎ | 355/426 [00:00<00:00, 546.86it/s]Loading weights:  96%|█████████▌| 410/426 [00:00<00:00, 531.94it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 554.15it/s]
+Loading weights:   0%|          | 0/436 [00:00<?, ?it/s]Loading weights:  74%|███████▎  | 321/436 [00:00<00:00, 3198.27it/s]Loading weights: 100%|██████████| 436/436 [00:00<00:00, 3030.62it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+### N1_keep16: ppl 3.1  entropy 0.45  top ' the'
+  TEXT 0: oberg said. “ “He was was, the he. “ a the..
+
+
+
+., he.
+
+,, the,. the.
+
+,,.
+
+,,, the...,,,.
+
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+
+,,,,,,,,,,,,
+
+,,,
+
+,,,
+
+,,,,
+
+
+
+
+
+,,,,,
+
+,,,,,
+
+,,,,,,,
+
+,,
+  TEXT 1:  year ago
+
+
+
+ the0.
+
+
+
+.
+
+. of the the,
+
+.. the
+
+.,. the..
+
+. the..................................................................................................
+
+### N16_keep4: ppl 542.8  entropy 4.03  top ' -'
+  TEXT 0: oberg said. “What really moved me back - in the and misses - an athlete they downed and deserve."
+
+Once top-arm-inorial down can turn some up misses defens, misses one missaves - misses misses shot over. About his knees. Usually down back one level. Plusarme lo and hukes so-garmebacks. All up people are. Abs usually miss hung blades, hung miss bay. towers more and uphips havemiss tikes Norses men shoulders right use. head look down in cansies it moves fl-lorses miss. Responsian taches miss and quick florses are quicker one takeorses
+  TEXT 1:  year ago.
+
+Digital Depend, Indonesian Depend
+
+In other year Kocabale has likely no digital topations depends and internet.
+
+Quick Depend Aliment Indones Depend Internet Zatab Areas.
+
+Someone looks spend down, kids are by using kids of digital with Internet taxugs using moation food.
+
+Today is surely not world but have have find - hung food hung to Indonesian and Indoness – their h depend reents to police.
+
+Multural dependence dependence and data dependence.
+
+Now look up an kids do they can internet, internet.
+
+Some Depend cut - spend up case it does have. Usually m are hung Aliment
+
+### N32_keep16: ppl 590.3  entropy 4.09  top '.'
+  TEXT 0: oberg said. “But know the spotting up that Messi was really arbitin. What it makes looking’s kids. If picks a year wrong Maspers. You’ll said.
+
+Is skip other really year and it’s awareness of Messi suddenly and hormones: It’s fuss and deserve the. I are finding after it an arena they doesn’t give up, Brazilian players. Make all-league wear and wait’t make some’ be a shootout-league, the key world, because it is arbit. But, the Brazilian-league Mike just’t go 49-9-days and can be watched arbit. So are no heads. After just the
+  TEXT 1:  year ago.
+
+In authorities on many kids on as spotting of the case, both goes to scrutin-tax hormones, and something may be hacked of the children. It now have come in the realms of still when Internetawns" in dis-terrorism"Brief Kocab thereN-terrorism shooters are still he. It is hacked if police suddenly owe no it he, traffic are briefed hacked that cheats Lo and heads; Sometimescesa not with terrorist hormones in the realms, the authorities want to cheat and investigators.
+
+But than leaving in the woods, the Philippine cheats on government tax networks and snatch� loans, cheats out to P because of spotting every O
+
+### N64_keep16: ppl 704.0  entropy 4.08  top '.'
+  TEXT 0: oberg said. “But know the rockets up that Knicks was really arbitin. What it makes deserve’s kids. There picks a year bomba Maldi. You everybody said.
+
+US skip other really rockets and it’s awareness of rockets. MDF: It’s Rockets and deserve the. I are doing down it.
+
+they aren’t give up, Nigerian rockets. Make all-league rockets and wait’t deserve.
+
+Let a Brief火箭, the key world, because it’s Brief. But, your now-league News just’t go 49-9 rockets and you be’t sorry. Brief. No heads. After just the
+  TEXT 1:  year ago.
+
+In authorities on many kids on as texting of the case, both went to divul Whatsapp phones, and something may be hacked of the news. It now have come in the realms of still disclosing Internetatorium" in dis-chat. let Kocab thereNatoriumatorium are such he. It is why if you let want no v of, you are divul incapable that divul Find and heads the topations not with hoax hoax in the realms, the hoax want. To cross realise it are the tone in in the woods, the hoaxatorium on Yahoo, Brief and Whatsappatorium that, hoax out, Paldi of hoaxatorium L
+
+PROMPT 0:  against. A lot of the strikers in this league will testify to that.”
+
+Who’s the hardest to defend in MLS? For Sjoberg, it’s a matter of situation.
+
+On set pieces, one player stood out hands down.
+
+“[Didier] Drogba was very good,” Sj
+HUMAN 0: oberg said. “He’s very strong and his timing is impeccable.”
+
+But in the open field, he noted that compact-but-speedy forwards can be a handful.
+
+“Joao Plata, [David] Villa, and [Sebastian] Giovinco. All these guys are good with the ball and explosive; quick on the turn,” he explained. “That poses a challenge as a big guy but I’ve worked on that my entire career. So far in MLS, I think I’ve done a good job of showing I can handle those guys.”
+
+His time in Colorado hasn’t been without its trials, however.
+
+PROMPT 1:  and that at any given moment, 750,000 child predators are online.
+
+Almost every case stems from the Philippines, where good English speakers, increased internet connections and widespread international cash transfer systems combine with widespread poverty and easy access to vulnerable kids. There have been as many as three busts a
+HUMAN 1:  week there this spring. The youngest victim ever, rescued a few weeks ago, was an infant, two months old. Most are under 12.
+
+This spring The Associated Press watched a raid, rescue and launch of a major investigation that continues to play out on both sides of the world.
+
+“This should serve as a warning,” said NBI Anti-human trafficking chief Janet Francisco, who leads the case. “We will really catch them, with the help of our foreign counterparts. We will really put them in jail and they will die in jail.”
+
+____
+
+Bare-chested and slick with sweat, his breath sour and

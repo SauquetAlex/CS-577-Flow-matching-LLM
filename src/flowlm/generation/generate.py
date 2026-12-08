@@ -8,14 +8,13 @@ flow, t_n = n / N:
     X1_hat = model(context, X_t, t_n)
     X_t   <- X_t + (1 / N) * (X1_hat - X_t) / (1 - t_n)
 
-The last step lands exactly on X1_hat, which is decoded to the nearest real
-token embedding and appended to the context as finished text.
+The last step lands exactly on X1_hat. Its prediction is decoded to tokens
+(``FlowLM.decode``), which are appended to the context as finished text.
 """
 
 import torch
 from transformers import DynamicCache
 
-from flowlm.models.decode import nearest_tokens
 from flowlm.models.flow_lm import FlowLM
 
 
@@ -38,10 +37,13 @@ def generate(
 ) -> torch.Tensor:
     """``(B, n_canvases * K)`` new token ids after ``prompt`` ``(B, P)``.
 
-    ``vocab_size``: decode only to the first ``vocab_size`` rows of E (the real
-    tokens; E has padding rows). ``use_cache=False`` recomputes the whole
-    context at every step (slow; reference for testing).
+    ``vocab_size``: the linear head decodes only to the first ``vocab_size`` rows
+    of E (E has padding rows); the LM head always uses its own vocabulary.
+    ``use_cache=False`` recomputes the whole context at every step (slow;
+    reference for testing).
     """
+    if n_steps < 1:
+        raise ValueError("n_steps must be at least 1")
     k, e = model.k, model.embed.weight
     b, p_total = prompt.shape
     prompt_len = p_total % k
@@ -53,14 +55,16 @@ def generate(
     for _ in range(n_canvases):
         noise = torch.randn((b, k, e.shape[1]), generator=generator)
         x = model.noise_std * noise.to(e)
+        guess = None  # previous X1_hat (used only with self-conditioning)
         for n in range(n_steps):
             t = torch.full((b,), n / n_steps, device=e.device, dtype=e.dtype)
             if cache is not None:
-                x1_hat = model.denoise(cache, prompt_len, x, t)
+                pred = model.denoise(cache, prompt_len, x, t, guess)
             else:
-                x1_hat = model(context, prompt_len, x, t)
-            x = euler_step(x, x1_hat, n, n_steps)
-        tokens = nearest_tokens(x, e[:vocab_size])
+                pred = model.predict(context, prompt_len, x, t, guess)
+            guess = pred.x1_hat
+            x = euler_step(x, guess, n, n_steps)
+        tokens = model.decode(pred, vocab_size)
         out.append(tokens)
         context = torch.cat([context, tokens], dim=1)
         if cache is not None:
