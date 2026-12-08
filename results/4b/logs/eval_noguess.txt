@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  11%|█         | 45/426 [00:00<00:00, 434.20it/s]Loading weights:  23%|██▎       | 100/426 [00:00<00:00, 492.15it/s]Loading weights:  36%|███▌      | 152/426 [00:00<00:00, 504.57it/s]Loading weights:  48%|████▊     | 203/426 [00:00<00:00, 494.02it/s]Loading weights:  59%|█████▉    | 253/426 [00:00<00:00, 493.77it/s]Loading weights:  72%|███████▏  | 306/426 [00:00<00:00, 498.79it/s]Loading weights:  84%|████████▎ | 356/426 [00:00<00:00, 489.46it/s]Loading weights:  95%|█████████▌| 405/426 [00:00<00:00, 487.34it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 470.07it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+Loading weights:   0%|          | 0/436 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 324/436 [00:00<00:00, 3188.25it/s]Loading weights: 100%|██████████| 436/436 [00:00<00:00, 2781.96it/s]
+M2 N1 8.7 [35, 20, 13, 8, 7, 7, 5, 4, 6, 5, 4, 4, 4, 7, 4, 5]
+M2 N4 3.7 [25, 11, 5, 3, 2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1]
+M2 N16 3.6 [23, 10, 6, 3, 2, 2, 1, 1, 1, 2, 1, 2, 2, 1, 1, 1]
+M3 human ppl 16.5 entropy 4.26
+M3 N4 ppl 1095.3 entropy 4.27
+M3 N16 ppl 640.2 entropy 4.12

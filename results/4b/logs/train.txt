@@ -1,0 +1,813 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:08<00:08,  8.46s/it]Fetching 2 files: 100%|██████████| 2/2 [00:13<00:00,  6.42s/it]Fetching 2 files: 100%|██████████| 2/2 [00:13<00:00,  6.72s/it]
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   3%|▎         | 12/426 [00:00<00:03, 119.92it/s]Loading weights:  13%|█▎        | 57/426 [00:00<00:01, 314.00it/s]Loading weights:  22%|██▏       | 94/426 [00:00<00:00, 338.97it/s]Loading weights:  33%|███▎      | 142/426 [00:00<00:00, 391.68it/s]Loading weights:  47%|████▋     | 199/426 [00:00<00:00, 443.49it/s]Loading weights:  61%|██████    | 259/426 [00:00<00:00, 495.49it/s]Loading weights:  76%|███████▋  | 325/426 [00:00<00:00, 547.67it/s]Loading weights:  90%|████████▉ | 383/426 [00:00<00:00, 557.65it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 469.37it/s]
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 8000 examples [00:00, 62840.25 examples/s]Generating train split: 16000 examples [00:00, 65899.58 examples/s]Generating train split: 25000 examples [00:00, 70772.50 examples/s]Generating train split: 35000 examples [00:00, 62426.67 examples/s]Generating train split: 43000 examples [00:00, 65263.45 examples/s]Generating train split: 53000 examples [00:00, 56825.70 examples/s]Generating train split: 60000 examples [00:00, 57029.43 examples/s]Generating train split: 67000 examples [00:01, 57425.42 examples/s]Generating train split: 76000 examples [00:01, 63623.02 examples/s]Generating train split: 83000 examples [00:01, 61015.84 examples/s]Generating train split: 91000 examples [00:01, 62942.65 examples/s]Generating train split: 100173 examples [00:01, 69047.09 examples/s]Generating train split: 100173 examples [00:01, 63469.08 examples/s]
+Map:   0%|          | 0/100173 [00:00<?, ? examples/s]Map:   1%|          | 1000/100173 [00:00<00:38, 2571.56 examples/s]Map:   2%|▏         | 2000/100173 [00:00<00:35, 2764.93 examples/s]Map:   3%|▎         | 3000/100173 [00:01<00:32, 2954.71 examples/s]Map:   4%|▍         | 4000/100173 [00:01<00:31, 3037.72 examples/s]Map:   5%|▍         | 5000/100173 [00:01<00:29, 3197.65 examples/s]Map:   6%|▌         | 6000/100173 [00:01<00:29, 3156.50 examples/s]Map:   7%|▋         | 7000/100173 [00:02<00:29, 3176.42 examples/s]Map:   8%|▊         | 8000/100173 [00:02<00:28, 3212.10 examples/s]Map:   9%|▉         | 9000/100173 [00:02<00:28, 3199.48 examples/s]Map:  10%|▉         | 10000/100173 [00:03<00:29, 3104.66 examples/s]Map:  11%|█         | 11000/100173 [00:03<00:28, 3138.43 examples/s]Map:  12%|█▏        | 12000/100173 [00:03<00:28, 3143.08 examples/s]Map:  13%|█▎        | 13000/100173 [00:04<00:27, 3142.42 examples/s]Map:  14%|█▍        | 14000/100173 [00:04<00:28, 3069.33 examples/s]Map:  15%|█▍        | 15000/100173 [00:04<00:27, 3079.28 examples/s]Map:  16%|█▌        | 16000/100173 [00:05<00:26, 3121.35 examples/s]Map:  17%|█▋        | 17000/100173 [00:05<00:26, 3084.61 examples/s]Map:  18%|█▊        | 18000/100173 [00:05<00:26, 3057.19 examples/s]Map:  19%|█▉        | 19000/100173 [00:06<00:26, 3087.09 examples/s]Map:  20%|█▉        | 20000/100173 [00:06<00:25, 3120.25 examples/s]Map:  21%|██        | 21000/100173 [00:06<00:25, 3095.25 examples/s]Map:  22%|██▏       | 22000/100173 [00:07<00:25, 3025.25 examples/s]Map:  23%|██▎       | 23000/100173 [00:07<00:25, 3043.66 examples/s]Map:  24%|██▍       | 24000/100173 [00:07<00:24, 3099.30 examples/s]Map:  25%|██▍       | 25000/100173 [00:08<00:23, 3177.81 examples/s]Map:  26%|██▌       | 26000/100173 [00:08<00:24, 3070.03 examples/s]Map:  27%|██▋       | 27000/100173 [00:08<00:23, 3099.71 examples/s]Map:  28%|██▊       | 28000/100173 [00:09<00:23, 3090.53 examples/s]Map:  29%|██▉       | 29000/100173 [00:09<00:22, 3117.83 examples/s]Map:  30%|██▉       | 30000/100173 [00:09<00:22, 3066.80 examples/s]Map:  31%|███       | 31000/100173 [00:09<00:21, 3173.06 examples/s]Map:  32%|███▏      | 32000/100173 [00:10<00:21, 3209.31 examples/s]Map:  33%|███▎      | 33000/100173 [00:10<00:21, 3178.56 examples/s]Map:  34%|███▍      | 34000/100173 [00:10<00:21, 3112.17 examples/s]Map:  35%|███▍      | 35000/100173 [00:11<00:21, 3032.81 examples/s]Map:  36%|███▌      | 36000/100173 [00:11<00:21, 3038.08 examples/s]Map:  37%|███▋      | 37000/100173 [00:11<00:20, 3131.72 examples/s]Map:  38%|███▊      | 38000/100173 [00:12<00:20, 3081.12 examples/s]Map:  39%|███▉      | 39000/100173 [00:12<00:19, 3106.28 examples/s]Map:  40%|███▉      | 40000/100173 [00:12<00:19, 3135.72 examples/s]Map:  41%|████      | 41000/100173 [00:13<00:19, 3103.04 examples/s]Map:  42%|████▏     | 42000/100173 [00:13<00:19, 3047.53 examples/s]Map:  43%|████▎     | 43000/100173 [00:13<00:18, 3016.26 examples/s]Map:  44%|████▍     | 44000/100173 [00:14<00:19, 2954.36 examples/s]Map:  45%|████▍     | 45000/100173 [00:14<00:18, 3003.26 examples/s]Map:  46%|████▌     | 46000/100173 [00:14<00:17, 3034.39 examples/s]Map:  47%|████▋     | 47000/100173 [00:15<00:17, 3044.73 examples/s]Map:  48%|████▊     | 48000/100173 [00:15<00:17, 3054.81 examples/s]Map:  49%|████▉     | 49000/100173 [00:15<00:16, 3059.58 examples/s]Map:  50%|████▉     | 50000/100173 [00:16<00:16, 3061.25 examples/s]Map:  51%|█████     | 51000/100173 [00:16<00:16, 3042.10 examples/s]Map:  52%|█████▏    | 52000/100173 [00:16<00:15, 3052.13 examples/s]Map:  53%|█████▎    | 53000/100173 [00:17<00:15, 3103.32 examples/s]Map:  54%|█████▍    | 54000/100173 [00:17<00:14, 3159.55 examples/s]Map:  55%|█████▍    | 55000/100173 [00:17<00:13, 3232.29 examples/s]Map:  56%|█████▌    | 56000/100173 [00:18<00:13, 3238.53 examples/s]Map:  57%|█████▋    | 57000/100173 [00:18<00:13, 3245.60 examples/s]Map:  58%|█████▊    | 58000/100173 [00:18<00:13, 3188.43 examples/s]Map:  59%|█████▉    | 59000/100173 [00:19<00:13, 3165.56 examples/s]Map:  60%|█████▉    | 60000/100173 [00:19<00:12, 3216.73 examples/s]Map:  61%|██████    | 61000/100173 [00:19<00:12, 3105.66 examples/s]Map:  62%|██████▏   | 62000/100173 [00:20<00:12, 3108.98 examples/s]Map:  63%|██████▎   | 63000/100173 [00:20<00:15, 2448.75 examples/s]Map:  64%|██████▍   | 64000/100173 [00:20<00:13, 2653.05 examples/s]Map:  65%|██████▍   | 65000/100173 [00:21<00:12, 2713.66 examples/s]Map:  66%|██████▌   | 66000/100173 [00:21<00:11, 2848.11 examples/s]Map:  67%|██████▋   | 67000/100173 [00:21<00:11, 2885.15 examples/s]Map:  68%|██████▊   | 68000/100173 [00:22<00:10, 2938.12 examples/s]Map:  69%|██████▉   | 69000/100173 [00:22<00:10, 3013.20 examples/s]Map:  70%|██████▉   | 70000/100173 [00:22<00:09, 3050.03 examples/s]Map:  71%|███████   | 71000/100173 [00:23<00:09, 3097.91 examples/s]Map:  72%|███████▏  | 72000/100173 [00:23<00:09, 3042.95 examples/s]Map:  73%|███████▎  | 73000/100173 [00:23<00:08, 3069.43 examples/s]Map:  74%|███████▍  | 74000/100173 [00:24<00:08, 3072.59 examples/s]Map:  75%|███████▍  | 75000/100173 [00:24<00:08, 3111.17 examples/s]Map:  76%|███████▌  | 76000/100173 [00:24<00:08, 3014.48 examples/s]Map:  77%|███████▋  | 77000/100173 [00:25<00:07, 3025.07 examples/s]Map:  78%|███████▊  | 78000/100173 [00:25<00:07, 3080.20 examples/s]Map:  79%|███████▉  | 79000/100173 [00:25<00:06, 3072.00 examples/s]Map:  80%|███████▉  | 80000/100173 [00:26<00:06, 3021.25 examples/s]Map:  81%|████████  | 81000/100173 [00:26<00:06, 2974.69 examples/s]Map:  82%|████████▏ | 82000/100173 [00:26<00:06, 3007.89 examples/s]Map:  83%|████████▎ | 83000/100173 [00:27<00:05, 3107.09 examples/s]Map:  84%|████████▍ | 84000/100173 [00:27<00:05, 3101.27 examples/s]Map:  85%|████████▍ | 85000/100173 [00:27<00:05, 2993.22 examples/s]Map:  86%|████████▌ | 86000/100173 [00:28<00:04, 3007.00 examples/s]Map:  87%|████████▋ | 87000/100173 [00:28<00:04, 3117.26 examples/s]Map:  88%|████████▊ | 88000/100173 [00:28<00:03, 3134.30 examples/s]Map:  89%|████████▉ | 89000/100173 [00:29<00:03, 2983.28 examples/s]Map:  90%|████████▉ | 90000/100173 [00:29<00:03, 3045.30 examples/s]Map:  91%|█████████ | 91000/100173 [00:29<00:02, 3131.19 examples/s]Map:  92%|█████████▏| 92000/100173 [00:30<00:02, 3076.16 examples/s]Map:  93%|█████████▎| 93000/100173 [00:30<00:02, 3049.17 examples/s]Map:  94%|█████████▍| 94000/100173 [00:30<00:02, 3041.47 examples/s]Map:  95%|█████████▍| 95000/100173 [00:31<00:01, 3157.20 examples/s]Map:  96%|█████████▌| 96000/100173 [00:31<00:01, 3082.96 examples/s]Map:  97%|█████████▋| 97000/100173 [00:31<00:01, 3064.02 examples/s]Map:  98%|█████████▊| 98000/100173 [00:32<00:00, 3010.48 examples/s]Map:  99%|█████████▉| 99000/100173 [00:32<00:00, 3065.98 examples/s]Map: 100%|█████████▉| 100000/100173 [00:32<00:00, 2952.67 examples/s]Map: 100%|██████████| 100173/100173 [00:32<00:00, 3054.14 examples/s]
+trainable params: 3,577,266,176; stream: 110,439,901
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 4000 examples [00:00, 31159.05 examples/s]Generating train split: 10000 examples [00:00, 43388.44 examples/s]Generating train split: 17000 examples [00:00, 50666.76 examples/s]Generating train split: 26000 examples [00:00, 52627.35 examples/s]Generating train split: 33000 examples [00:00, 56114.38 examples/s]Generating train split: 41000 examples [00:00, 50895.19 examples/s]Generating train split: 51000 examples [00:00, 54708.34 examples/s]Generating train split: 57000 examples [00:01, 51045.17 examples/s]Generating train split: 63000 examples [00:01, 49422.95 examples/s]Generating train split: 68000 examples [00:01, 46142.07 examples/s]Generating train split: 74000 examples [00:01, 45386.56 examples/s]Generating train split: 79000 examples [00:01, 43362.32 examples/s]Generating train split: 85000 examples [00:01, 43983.50 examples/s]Generating train split: 91000 examples [00:01, 44506.53 examples/s]Generating train split: 98000 examples [00:02, 48395.76 examples/s]Generating train split: 100172 examples [00:02, 48401.41 examples/s]
+Map:   0%|          | 0/2000 [00:00<?, ? examples/s]Map:  50%|█████     | 1000/2000 [00:00<00:00, 2689.63 examples/s]Map: 100%|██████████| 2000/2000 [00:00<00:00, 2924.92 examples/s]Map: 100%|██████████| 2000/2000 [00:00<00:00, 2833.86 examples/s]
+eval batch: (38, 16) canvas tokens
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+step 1 loss 9.201e+00 batch (16,) len 508 1,933 tok/s | peak mem 60.0 GB
+  eval t=0.0: loss x0.99 acc 1.6% top token '.' (15%) | t=0.25: loss x0.98 acc 2.5% (input 0.2%) | t=0.5: loss x0.98 acc 2.8% (input 54.1%) | t=0.75: loss x0.98 acc 2.6% (input 100.0%) | t=0.9: loss x1.38 acc 0.2% (input 100.0%)
+step 50 loss 6.694e+00 batch (18,) len 436 4,246 tok/s | peak mem 75.4 GB
+  eval t=0.0: loss x0.89 acc 8.2% top token ' the' (30%) | t=0.25: loss x0.89 acc 8.2% (input 0.2%) | t=0.5: loss x0.89 acc 9.2% (input 54.1%) | t=0.75: loss x0.89 acc 7.2% (input 100.0%) | t=0.9: loss x0.89 acc 11.0% (input 100.0%)
+step 100 loss 4.950e+00 batch (19,) len 421 4,316 tok/s | peak mem 79.1 GB
+  eval t=0.0: loss x0.88 acc 7.6% top token '.' (22%) | t=0.25: loss x0.88 acc 9.0% (input 0.2%) | t=0.5: loss x0.88 acc 9.2% (input 54.1%) | t=0.75: loss x0.74 acc 27.6% (input 100.0%) | t=0.9: loss x0.15 acc 84.5% (input 100.0%)
+step 150 loss 5.951e+00 batch (341,) len 24 4,440 tok/s | peak mem 79.1 GB
+  eval t=0.0: loss x0.88 acc 8.7% top token ',' (28%) | t=0.25: loss x0.88 acc 9.0% (input 0.2%) | t=0.5: loss x0.84 acc 11.3% (input 54.1%) | t=0.75: loss x0.57 acc 41.8% (input 100.0%) | t=0.9: loss x0.04 acc 94.6% (input 100.0%)
+step 200 loss 5.218e+00 batch (25,) len 317 4,458 tok/s | peak mem 79.1 GB
+  eval t=0.0: loss x0.88 acc 7.6% top token ' the' (32%) | t=0.25: loss x0.88 acc 8.1% (input 0.2%) | t=0.5: loss x0.81 acc 14.0% (input 54.1%) | t=0.75: loss x0.51 acc 46.4% (input 100.0%) | t=0.9: loss x0.02 acc 96.5% (input 100.0%)
+step 250 loss 4.177e+00 batch (20,) len 393 4,414 tok/s | peak mem 79.1 GB
+  eval t=0.0: loss x0.90 acc 7.6% top token ' the' (45%) | t=0.25: loss x0.87 acc 8.6% (input 0.2%) | t=0.5: loss x0.78 acc 17.1% (input 54.1%) | t=0.75: loss x0.48 acc 50.2% (input 100.0%) | t=0.9: loss x0.02 acc 96.7% (input 100.0%)
+step 300 loss 3.687e+00 batch (26,) len 315 4,534 tok/s | peak mem 79.1 GB
+  eval t=0.0: loss x0.91 acc 7.4% top token ',' (25%) | t=0.25: loss x0.86 acc 8.7% (input 0.2%) | t=0.5: loss x0.75 acc 17.8% (input 54.1%) | t=0.75: loss x0.42 acc 56.4% (input 100.0%) | t=0.9: loss x0.02 acc 97.4% (input 100.0%)
+step 350 loss 4.335e+00 batch (36,) len 224 4,610 tok/s | peak mem 79.1 GB
+  eval t=0.0: loss x0.91 acc 7.6% top token ' the' (28%) | t=0.25: loss x0.86 acc 10.2% (input 0.2%) | t=0.5: loss x0.74 acc 19.2% (input 54.1%) | t=0.75: loss x0.41 acc 55.1% (input 100.0%) | t=0.9: loss x0.02 acc 96.5% (input 100.0%)
+step 400 loss 4.333e+00 batch (118,) len 69 4,274 tok/s | peak mem 79.6 GB
+  eval t=0.0: loss x0.89 acc 8.1% top token ' the' (23%) | t=0.25: loss x0.86 acc 8.7% (input 0.2%) | t=0.5: loss x0.72 acc 21.5% (input 54.1%) | t=0.75: loss x0.36 acc 62.0% (input 100.0%) | t=0.9: loss x0.01 acc 97.9% (input 100.0%)
+step 450 loss 3.922e+00 batch (51,) len 160 4,346 tok/s | peak mem 79.6 GB
+  eval t=0.0: loss x0.91 acc 7.2% top token ' the' (26%) | t=0.25: loss x0.85 acc 9.7% (input 0.2%) | t=0.5: loss x0.70 acc 23.4% (input 54.1%) | t=0.75: loss x0.37 acc 61.2% (input 100.0%) | t=0.9: loss x0.02 acc 97.7% (input 100.0%)
+step 500 loss 4.228e+00 batch (20,) len 407 4,602 tok/s | peak mem 79.6 GB
+  eval t=0.0: loss x0.94 acc 6.6% top token ' the' (17%) | t=0.25: loss x0.87 acc 9.9% (input 0.2%) | t=0.5: loss x0.75 acc 19.2% (input 54.1%) | t=0.75: loss x0.40 acc 58.6% (input 100.0%) | t=0.9: loss x0.02 acc 96.5% (input 100.0%)
+step 550 loss 3.564e+00 batch (31,) len 260 4,661 tok/s | peak mem 79.6 GB
+  eval t=0.0: loss x0.90 acc 8.2% top token ' the' (38%) | t=0.25: loss x0.85 acc 11.2% (input 0.2%) | t=0.5: loss x0.69 acc 24.8% (input 54.1%) | t=0.75: loss x0.36 acc 61.8% (input 100.0%) | t=0.9: loss x0.02 acc 97.0% (input 100.0%)
+step 600 loss 3.855e+00 batch (43,) len 190 4,627 tok/s | peak mem 79.6 GB
+  eval t=0.0: loss x0.90 acc 9.7% top token ',' (30%) | t=0.25: loss x0.86 acc 11.5% (input 0.2%) | t=0.5: loss x0.68 acc 25.3% (input 54.1%) | t=0.75: loss x0.33 acc 66.6% (input 100.0%) | t=0.9: loss x0.02 acc 97.5% (input 100.0%)
+step 650 loss 4.695e+00 batch (264,) len 31 4,595 tok/s | peak mem 79.6 GB
+  eval t=0.0: loss x0.90 acc 8.4% top token ',' (35%) | t=0.25: loss x0.84 acc 10.2% (input 0.2%) | t=0.5: loss x0.67 acc 26.2% (input 54.1%) | t=0.75: loss x0.32 acc 67.4% (input 100.0%) | t=0.9: loss x0.01 acc 99.0% (input 100.0%)
+step 700 loss 4.421e+00 batch (115,) len 71 4,573 tok/s | peak mem 79.6 GB
+  eval t=0.0: loss x0.90 acc 8.2% top token ' the' (16%) | t=0.25: loss x0.84 acc 11.2% (input 0.2%) | t=0.5: loss x0.67 acc 26.6% (input 54.1%) | t=0.75: loss x0.30 acc 70.9% (input 100.0%) | t=0.9: loss x0.01 acc 99.3% (input 100.0%)
+step 750 loss 4.254e+00 batch (112,) len 73 4,614 tok/s | peak mem 79.6 GB
+  eval t=0.0: loss x0.91 acc 7.4% top token ' the' (18%) | t=0.25: loss x0.85 acc 11.3% (input 0.2%) | t=0.5: loss x0.66 acc 28.9% (input 54.1%) | t=0.75: loss x0.29 acc 69.7% (input 100.0%) | t=0.9: loss x0.01 acc 98.5% (input 100.0%)
+step 800 loss 4.538e+00 batch (303,) len 27 4,600 tok/s | peak mem 79.6 GB
+  eval t=0.0: loss x0.89 acc 9.0% top token ' the' (25%) | t=0.25: loss x0.84 acc 11.2% (input 0.2%) | t=0.5: loss x0.66 acc 28.6% (input 54.1%) | t=0.75: loss x0.27 acc 74.0% (input 100.0%) | t=0.9: loss x0.01 acc 98.8% (input 100.0%)
+step 850 loss 3.409e+00 batch (16,) len 488 4,628 tok/s | peak mem 79.6 GB
+  eval t=0.0: loss x0.90 acc 8.2% top token ' the' (19%) | t=0.25: loss x0.85 acc 11.0% (input 0.2%) | t=0.5: loss x0.64 acc 30.3% (input 54.1%) | t=0.75: loss x0.26 acc 73.5% (input 100.0%) | t=0.9: loss x0.01 acc 98.8% (input 100.0%)
+step 900 loss 4.269e+00 batch (273,) len 30 4,500 tok/s | peak mem 79.6 GB
+  eval t=0.0: loss x0.90 acc 7.7% top token ' the' (24%) | t=0.25: loss x0.84 acc 12.0% (input 0.2%) | t=0.5: loss x0.64 acc 30.1% (input 54.1%) | t=0.75: loss x0.24 acc 76.6% (input 100.0%) | t=0.9: loss x0.00 acc 99.2% (input 100.0%)
+step 950 loss 3.430e+00 batch (49,) len 166 4,590 tok/s | peak mem 79.6 GB
+  eval t=0.0: loss x0.90 acc 10.0% top token ' the' (36%) | t=0.25: loss x0.84 acc 13.5% (input 0.2%) | t=0.5: loss x0.65 acc 28.6% (input 54.1%) | t=0.75: loss x0.26 acc 73.4% (input 100.0%) | t=0.9: loss x0.01 acc 99.0% (input 100.0%)
+step 1000 loss 4.034e+00 batch (134,) len 61 4,705 tok/s | peak mem 79.6 GB
+  eval t=0.0: loss x0.91 acc 7.1% top token ' the' (22%) | t=0.25: loss x0.86 acc 11.2% (input 0.2%) | t=0.5: loss x0.63 acc 31.7% (input 54.1%) | t=0.75: loss x0.25 acc 76.2% (input 100.0%) | t=0.9: loss x0.00 acc 99.3% (input 100.0%)
+step 1050 loss 4.519e+00 batch (45,) len 179 4,675 tok/s | peak mem 79.6 GB
+  eval t=0.0: loss x0.89 acc 8.6% top token ' the' (28%) | t=0.25: loss x0.84 acc 12.2% (input 0.2%) | t=0.5: loss x0.64 acc 31.7% (input 54.1%) | t=0.75: loss x0.25 acc 74.8% (input 100.0%) | t=0.9: loss x0.01 acc 98.0% (input 100.0%)
+step 1100 loss 3.828e+00 batch (78,) len 104 4,646 tok/s | peak mem 79.6 GB
+  eval t=0.0: loss x0.90 acc 8.4% top token ' the' (29%) | t=0.25: loss x0.83 acc 11.7% (input 0.2%) | t=0.5: loss x0.65 acc 31.6% (input 54.1%) | t=0.75: loss x0.23 acc 77.0% (input 100.0%) | t=0.9: loss x0.00 acc 99.2% (input 100.0%)
+step 1150 loss 4.491e+00 batch (34,) len 235 4,615 tok/s | peak mem 79.6 GB
+  eval t=0.0: loss x0.92 acc 7.7% top token ' the' (22%) | t=0.25: loss x0.84 acc 12.3% (input 0.2%) | t=0.5: loss x0.63 acc 33.6% (input 54.1%) | t=0.75: loss x0.22 acc 79.4% (input 100.0%) | t=0.9: loss x0.01 acc 99.0% (input 100.0%)
+step 1200 loss 3.280e+00 batch (27,) len 297 4,567 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.92 acc 7.2% top token ',' (22%) | t=0.25: loss x0.84 acc 12.5% (input 0.2%) | t=0.5: loss x0.63 acc 33.2% (input 54.1%) | t=0.75: loss x0.23 acc 78.6% (input 100.0%) | t=0.9: loss x0.00 acc 99.5% (input 100.0%)
+step 1250 loss 3.258e+00 batch (28,) len 289 4,456 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.1% top token ' the' (17%) | t=0.25: loss x0.83 acc 11.8% (input 0.2%) | t=0.5: loss x0.62 acc 32.9% (input 54.1%) | t=0.75: loss x0.20 acc 81.1% (input 100.0%) | t=0.9: loss x0.00 acc 99.5% (input 100.0%)
+step 1300 loss 4.004e+00 batch (33,) len 243 4,650 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.9% top token ' the' (23%) | t=0.25: loss x0.83 acc 13.0% (input 0.2%) | t=0.5: loss x0.62 acc 34.0% (input 54.1%) | t=0.75: loss x0.21 acc 78.9% (input 100.0%) | t=0.9: loss x0.00 acc 99.3% (input 100.0%)
+step 1350 loss 3.557e+00 batch (18,) len 435 4,736 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 7.7% top token ' the' (24%) | t=0.25: loss x0.83 acc 12.3% (input 0.2%) | t=0.5: loss x0.62 acc 34.5% (input 54.1%) | t=0.75: loss x0.21 acc 79.1% (input 100.0%) | t=0.9: loss x0.01 acc 98.8% (input 100.0%)
+step 1400 loss 3.593e+00 batch (37,) len 219 4,520 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.4% top token ' the' (27%) | t=0.25: loss x0.83 acc 13.5% (input 0.2%) | t=0.5: loss x0.62 acc 32.6% (input 54.1%) | t=0.75: loss x0.19 acc 80.9% (input 100.0%) | t=0.9: loss x0.00 acc 98.8% (input 100.0%)
+step 1450 loss 3.182e+00 batch (50,) len 161 4,602 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.91 acc 6.9% top token '.' (30%) | t=0.25: loss x0.83 acc 11.3% (input 0.2%) | t=0.5: loss x0.61 acc 33.9% (input 54.1%) | t=0.75: loss x0.19 acc 82.7% (input 100.0%) | t=0.9: loss x0.00 acc 98.7% (input 100.0%)
+step 1500 loss 3.340e+00 batch (69,) len 118 4,690 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 6.4% top token '.' (17%) | t=0.25: loss x0.83 acc 11.8% (input 0.2%) | t=0.5: loss x0.61 acc 34.9% (input 54.1%) | t=0.75: loss x0.18 acc 82.1% (input 100.0%) | t=0.9: loss x0.00 acc 99.2% (input 100.0%)
+step 1550 loss 3.843e+00 batch (26,) len 305 4,545 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.4% top token ' the' (22%) | t=0.25: loss x0.84 acc 13.2% (input 0.2%) | t=0.5: loss x0.60 acc 36.3% (input 54.1%) | t=0.75: loss x0.17 acc 82.9% (input 100.0%) | t=0.9: loss x0.01 acc 98.4% (input 100.0%)
+step 1600 loss 3.640e+00 batch (38,) len 213 4,619 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 6.6% top token ' the' (24%) | t=0.25: loss x0.83 acc 13.5% (input 0.2%) | t=0.5: loss x0.63 acc 33.7% (input 54.1%) | t=0.75: loss x0.19 acc 81.2% (input 100.0%) | t=0.9: loss x0.00 acc 99.3% (input 100.0%)
+step 1650 loss 2.677e+00 batch (37,) len 220 4,655 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 7.9% top token ' the' (23%) | t=0.25: loss x0.83 acc 12.2% (input 0.2%) | t=0.5: loss x0.60 acc 36.0% (input 54.1%) | t=0.75: loss x0.18 acc 84.9% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 1700 loss 4.237e+00 batch (24,) len 336 4,645 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 7.7% top token ' the' (23%) | t=0.25: loss x0.83 acc 13.2% (input 0.2%) | t=0.5: loss x0.60 acc 36.0% (input 54.1%) | t=0.75: loss x0.18 acc 83.7% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 1750 loss 3.932e+00 batch (174,) len 47 4,608 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.7% top token ',' (24%) | t=0.25: loss x0.83 acc 13.3% (input 0.2%) | t=0.5: loss x0.59 acc 37.7% (input 54.1%) | t=0.75: loss x0.16 acc 85.7% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 1800 loss 3.432e+00 batch (87,) len 94 4,617 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 9.0% top token ',' (32%) | t=0.25: loss x0.84 acc 12.7% (input 0.2%) | t=0.5: loss x0.58 acc 39.0% (input 54.1%) | t=0.75: loss x0.17 acc 84.0% (input 100.0%) | t=0.9: loss x0.00 acc 99.5% (input 100.0%)
+step 1850 loss 4.663e+00 batch (16,) len 501 4,427 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.1% top token ' the' (26%) | t=0.25: loss x0.83 acc 13.2% (input 0.2%) | t=0.5: loss x0.58 acc 37.7% (input 54.1%) | t=0.75: loss x0.16 acc 85.4% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 1900 loss 4.018e+00 batch (17,) len 476 4,623 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.9% top token '.' (25%) | t=0.25: loss x0.84 acc 10.5% (input 0.2%) | t=0.5: loss x0.59 acc 36.7% (input 54.1%) | t=0.75: loss x0.18 acc 83.2% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 1950 loss 3.435e+00 batch (16,) len 506 4,711 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.91 acc 7.6% top token ' the' (18%) | t=0.25: loss x0.84 acc 11.8% (input 0.2%) | t=0.5: loss x0.60 acc 36.2% (input 54.1%) | t=0.75: loss x0.17 acc 85.0% (input 100.0%) | t=0.9: loss x0.00 acc 99.2% (input 100.0%)
+step 2000 loss 4.214e+00 batch (38,) len 212 4,628 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 7.7% top token ' the' (22%) | t=0.25: loss x0.84 acc 13.0% (input 0.2%) | t=0.5: loss x0.58 acc 37.5% (input 54.1%) | t=0.75: loss x0.14 acc 87.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 2050 loss 3.366e+00 batch (16,) len 508 4,447 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 7.7% top token ' the' (23%) | t=0.25: loss x0.84 acc 12.5% (input 0.2%) | t=0.5: loss x0.58 acc 38.7% (input 54.1%) | t=0.75: loss x0.15 acc 86.2% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 2100 loss 3.921e+00 batch (303,) len 27 4,518 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.2% top token ' the' (25%) | t=0.25: loss x0.83 acc 12.3% (input 0.2%) | t=0.5: loss x0.60 acc 36.7% (input 54.1%) | t=0.75: loss x0.14 acc 86.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.5% (input 100.0%)
+step 2150 loss 4.051e+00 batch (19,) len 420 4,426 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 7.2% top token ' the' (25%) | t=0.25: loss x0.83 acc 12.2% (input 0.2%) | t=0.5: loss x0.59 acc 38.5% (input 54.1%) | t=0.75: loss x0.13 acc 88.2% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 2200 loss 3.305e+00 batch (24,) len 330 4,627 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 7.4% top token ' the' (28%) | t=0.25: loss x0.83 acc 13.3% (input 0.2%) | t=0.5: loss x0.59 acc 37.3% (input 54.1%) | t=0.75: loss x0.13 acc 87.0% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 2250 loss 3.324e+00 batch (215,) len 38 4,630 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.9% top token ' the' (26%) | t=0.25: loss x0.83 acc 12.2% (input 0.2%) | t=0.5: loss x0.59 acc 35.5% (input 54.1%) | t=0.75: loss x0.14 acc 86.2% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 2300 loss 2.815e+00 batch (25,) len 316 4,698 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.91 acc 7.7% top token ' the' (18%) | t=0.25: loss x0.83 acc 13.2% (input 0.2%) | t=0.5: loss x0.59 acc 36.7% (input 54.1%) | t=0.75: loss x0.12 acc 88.2% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 2350 loss 2.345e+00 batch (28,) len 288 4,643 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.6% top token ' the' (27%) | t=0.25: loss x0.83 acc 12.3% (input 0.2%) | t=0.5: loss x0.57 acc 38.2% (input 54.1%) | t=0.75: loss x0.14 acc 86.2% (input 100.0%) | t=0.9: loss x0.00 acc 99.5% (input 100.0%)
+step 2400 loss 3.347e+00 batch (46,) len 178 4,709 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.9% top token ',' (29%) | t=0.25: loss x0.83 acc 13.0% (input 0.2%) | t=0.5: loss x0.57 acc 39.1% (input 54.1%) | t=0.75: loss x0.13 acc 87.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.5% (input 100.0%)
+step 2450 loss 3.910e+00 batch (19,) len 412 4,601 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.4% top token ',' (25%) | t=0.25: loss x0.83 acc 14.6% (input 0.2%) | t=0.5: loss x0.57 acc 39.5% (input 54.1%) | t=0.75: loss x0.12 acc 89.1% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 2500 loss 2.299e+00 batch (19,) len 420 4,583 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 7.2% top token ' the' (26%) | t=0.25: loss x0.83 acc 12.5% (input 0.2%) | t=0.5: loss x0.58 acc 37.7% (input 54.1%) | t=0.75: loss x0.12 acc 88.7% (input 100.0%) | t=0.9: loss x0.00 acc 99.2% (input 100.0%)
+step 2550 loss 2.767e+00 batch (28,) len 287 4,387 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.7% top token ' the' (28%) | t=0.25: loss x0.83 acc 12.7% (input 0.2%) | t=0.5: loss x0.57 acc 40.1% (input 54.1%) | t=0.75: loss x0.11 acc 91.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 2600 loss 3.787e+00 batch (46,) len 175 4,567 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.2% top token ' the' (31%) | t=0.25: loss x0.83 acc 13.0% (input 0.2%) | t=0.5: loss x0.58 acc 40.0% (input 54.1%) | t=0.75: loss x0.11 acc 90.1% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 2650 loss 3.044e+00 batch (29,) len 281 4,715 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.7% top token ' the' (23%) | t=0.25: loss x0.83 acc 11.0% (input 0.2%) | t=0.5: loss x0.57 acc 39.0% (input 54.1%) | t=0.75: loss x0.11 acc 89.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 2700 loss 3.306e+00 batch (31,) len 257 4,654 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.1% top token ' the' (25%) | t=0.25: loss x0.83 acc 11.8% (input 0.2%) | t=0.5: loss x0.57 acc 40.0% (input 54.1%) | t=0.75: loss x0.11 acc 91.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.3% (input 100.0%)
+step 2750 loss 3.637e+00 batch (85,) len 96 4,654 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.7% top token ' the' (26%) | t=0.25: loss x0.82 acc 13.8% (input 0.2%) | t=0.5: loss x0.58 acc 38.0% (input 54.1%) | t=0.75: loss x0.11 acc 89.0% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 2800 loss 3.741e+00 batch (20,) len 396 4,701 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.7% top token ' the' (24%) | t=0.25: loss x0.83 acc 13.5% (input 0.2%) | t=0.5: loss x0.56 acc 40.8% (input 54.1%) | t=0.75: loss x0.11 acc 89.6% (input 100.0%) | t=0.9: loss x0.00 acc 99.5% (input 100.0%)
+step 2850 loss 3.400e+00 batch (78,) len 104 4,577 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.4% top token ' the' (35%) | t=0.25: loss x0.83 acc 12.7% (input 0.2%) | t=0.5: loss x0.57 acc 41.0% (input 54.1%) | t=0.75: loss x0.11 acc 89.0% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 2900 loss 2.709e+00 batch (17,) len 470 4,691 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.1% top token ',' (31%) | t=0.25: loss x0.83 acc 13.3% (input 0.2%) | t=0.5: loss x0.57 acc 39.6% (input 54.1%) | t=0.75: loss x0.11 acc 90.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 2950 loss 3.342e+00 batch (81,) len 100 4,674 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.0% top token ' the' (29%) | t=0.25: loss x0.83 acc 12.3% (input 0.2%) | t=0.5: loss x0.56 acc 42.4% (input 54.1%) | t=0.75: loss x0.11 acc 90.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 3000 loss 3.485e+00 batch (84,) len 97 4,738 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.9% top token ' the' (37%) | t=0.25: loss x0.83 acc 13.2% (input 0.2%) | t=0.5: loss x0.56 acc 41.9% (input 54.1%) | t=0.75: loss x0.09 acc 92.6% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 3050 loss 3.418e+00 batch (58,) len 140 4,573 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.4% top token '.' (31%) | t=0.25: loss x0.83 acc 11.8% (input 0.2%) | t=0.5: loss x0.57 acc 41.1% (input 54.1%) | t=0.75: loss x0.10 acc 92.1% (input 100.0%) | t=0.9: loss x0.00 acc 99.5% (input 100.0%)
+step 3100 loss 3.073e+00 batch (90,) len 91 4,639 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.2% top token ' the' (32%) | t=0.25: loss x0.83 acc 14.1% (input 0.2%) | t=0.5: loss x0.56 acc 41.6% (input 54.1%) | t=0.75: loss x0.09 acc 93.1% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 3150 loss 3.582e+00 batch (17,) len 466 4,716 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.1% top token ',' (19%) | t=0.25: loss x0.83 acc 13.0% (input 0.2%) | t=0.5: loss x0.55 acc 44.1% (input 54.1%) | t=0.75: loss x0.10 acc 90.1% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 3200 loss 3.070e+00 batch (24,) len 332 4,725 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 6.1% top token ' the' (24%) | t=0.25: loss x0.83 acc 11.5% (input 0.2%) | t=0.5: loss x0.55 acc 41.9% (input 54.1%) | t=0.75: loss x0.09 acc 91.1% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 3250 loss 4.181e+00 batch (24,) len 328 4,724 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.2% top token ',' (37%) | t=0.25: loss x0.84 acc 13.7% (input 0.2%) | t=0.5: loss x0.55 acc 42.3% (input 54.1%) | t=0.75: loss x0.09 acc 93.1% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 3300 loss 3.466e+00 batch (17,) len 477 4,615 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.0% top token ',' (33%) | t=0.25: loss x0.82 acc 14.3% (input 0.2%) | t=0.5: loss x0.55 acc 41.8% (input 54.1%) | t=0.75: loss x0.08 acc 92.9% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 3350 loss 2.968e+00 batch (27,) len 296 4,654 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.4% top token ' the' (39%) | t=0.25: loss x0.83 acc 16.0% (input 0.2%) | t=0.5: loss x0.55 acc 41.8% (input 54.1%) | t=0.75: loss x0.07 acc 94.9% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 3400 loss 3.224e+00 batch (18,) len 447 4,608 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 10.4% top token ' the' (45%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.54 acc 42.6% (input 54.1%) | t=0.75: loss x0.08 acc 92.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.5% (input 100.0%)
+step 3450 loss 3.244e+00 batch (67,) len 122 4,676 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.9% top token ' the' (55%) | t=0.25: loss x0.83 acc 14.6% (input 0.2%) | t=0.5: loss x0.55 acc 43.6% (input 54.1%) | t=0.75: loss x0.07 acc 94.4% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 3500 loss 2.907e+00 batch (18,) len 446 4,621 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.9% top token ' the' (34%) | t=0.25: loss x0.83 acc 13.8% (input 0.2%) | t=0.5: loss x0.56 acc 42.3% (input 54.1%) | t=0.75: loss x0.08 acc 93.4% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 3550 loss 2.481e+00 batch (16,) len 488 4,564 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.7% top token ' the' (32%) | t=0.25: loss x0.83 acc 12.8% (input 0.2%) | t=0.5: loss x0.56 acc 42.3% (input 54.1%) | t=0.75: loss x0.06 acc 94.2% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 3600 loss 3.169e+00 batch (29,) len 276 4,550 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.7% top token ' the' (35%) | t=0.25: loss x0.83 acc 13.8% (input 0.2%) | t=0.5: loss x0.55 acc 44.2% (input 54.1%) | t=0.75: loss x0.06 acc 95.2% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 3650 loss 3.948e+00 batch (30,) len 273 4,731 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.7% top token ' the' (27%) | t=0.25: loss x0.83 acc 15.0% (input 0.2%) | t=0.5: loss x0.54 acc 44.2% (input 54.1%) | t=0.75: loss x0.07 acc 94.1% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 3700 loss 2.864e+00 batch (64,) len 128 4,522 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.4% top token ' the' (39%) | t=0.25: loss x0.83 acc 14.1% (input 0.2%) | t=0.5: loss x0.55 acc 43.8% (input 54.1%) | t=0.75: loss x0.08 acc 93.6% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 3750 loss 3.217e+00 batch (49,) len 167 4,665 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.0% top token ',' (25%) | t=0.25: loss x0.83 acc 16.1% (input 0.2%) | t=0.5: loss x0.55 acc 43.4% (input 54.1%) | t=0.75: loss x0.08 acc 93.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 3800 loss 3.104e+00 batch (138,) len 59 4,695 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.0% top token ' the' (33%) | t=0.25: loss x0.83 acc 14.6% (input 0.2%) | t=0.5: loss x0.55 acc 41.6% (input 54.1%) | t=0.75: loss x0.05 acc 96.9% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 3850 loss 3.344e+00 batch (151,) len 54 4,571 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.7% top token ' the' (42%) | t=0.25: loss x0.83 acc 14.3% (input 0.2%) | t=0.5: loss x0.55 acc 43.4% (input 54.1%) | t=0.75: loss x0.05 acc 95.1% (input 100.0%) | t=0.9: loss x0.00 acc 99.5% (input 100.0%)
+step 3900 loss 3.643e+00 batch (31,) len 261 4,646 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.7% top token ' the' (45%) | t=0.25: loss x0.83 acc 14.5% (input 0.2%) | t=0.5: loss x0.54 acc 43.4% (input 54.1%) | t=0.75: loss x0.05 acc 96.2% (input 100.0%) | t=0.9: loss x0.00 acc 99.5% (input 100.0%)
+step 3950 loss 2.910e+00 batch (141,) len 58 4,639 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.4% top token ' the' (29%) | t=0.25: loss x0.82 acc 14.5% (input 0.2%) | t=0.5: loss x0.54 acc 43.4% (input 54.1%) | t=0.75: loss x0.05 acc 96.4% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 4000 loss 4.150e+00 batch (22,) len 358 4,532 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.9% top token ' the' (22%) | t=0.25: loss x0.82 acc 14.5% (input 0.2%) | t=0.5: loss x0.54 acc 44.2% (input 54.1%) | t=0.75: loss x0.05 acc 96.1% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 4050 loss 3.174e+00 batch (22,) len 369 4,681 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.2% top token ' the' (34%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.54 acc 42.9% (input 54.1%) | t=0.75: loss x0.05 acc 96.2% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 4100 loss 3.542e+00 batch (234,) len 35 4,633 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.6% top token ',' (33%) | t=0.25: loss x0.83 acc 14.0% (input 0.2%) | t=0.5: loss x0.53 acc 45.9% (input 54.1%) | t=0.75: loss x0.05 acc 96.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 4150 loss 2.628e+00 batch (74,) len 110 4,607 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.2% top token ' the' (29%) | t=0.25: loss x0.84 acc 12.8% (input 0.2%) | t=0.5: loss x0.53 acc 43.3% (input 54.1%) | t=0.75: loss x0.04 acc 97.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 4200 loss 3.208e+00 batch (16,) len 503 4,608 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.87 acc 9.7% top token ' the' (48%) | t=0.25: loss x0.83 acc 13.3% (input 0.2%) | t=0.5: loss x0.52 acc 44.6% (input 54.1%) | t=0.75: loss x0.04 acc 97.4% (input 100.0%) | t=0.9: loss x0.00 acc 99.5% (input 100.0%)
+step 4250 loss 3.013e+00 batch (40,) len 204 4,592 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.0% top token ' the' (45%) | t=0.25: loss x0.83 acc 14.8% (input 0.2%) | t=0.5: loss x0.53 acc 44.2% (input 54.1%) | t=0.75: loss x0.03 acc 98.4% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 4300 loss 2.564e+00 batch (18,) len 435 4,542 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.9% top token ' the' (44%) | t=0.25: loss x0.83 acc 13.3% (input 0.2%) | t=0.5: loss x0.53 acc 43.3% (input 54.1%) | t=0.75: loss x0.04 acc 96.1% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 4350 loss 3.814e+00 batch (53,) len 152 4,684 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.9% top token ' the' (35%) | t=0.25: loss x0.83 acc 14.3% (input 0.2%) | t=0.5: loss x0.53 acc 44.1% (input 54.1%) | t=0.75: loss x0.03 acc 97.9% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 4400 loss 3.000e+00 batch (26,) len 305 4,589 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 10.4% top token ' the' (29%) | t=0.25: loss x0.82 acc 14.1% (input 0.2%) | t=0.5: loss x0.52 acc 44.6% (input 54.1%) | t=0.75: loss x0.03 acc 97.4% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 4450 loss 3.238e+00 batch (101,) len 81 4,584 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.9% top token ' the' (31%) | t=0.25: loss x0.82 acc 14.3% (input 0.2%) | t=0.5: loss x0.53 acc 43.3% (input 54.1%) | t=0.75: loss x0.04 acc 98.2% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 4500 loss 2.529e+00 batch (25,) len 324 4,630 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.5% top token ' the' (31%) | t=0.25: loss x0.83 acc 13.2% (input 0.2%) | t=0.5: loss x0.52 acc 43.8% (input 54.1%) | t=0.75: loss x0.04 acc 96.7% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 4550 loss 2.609e+00 batch (58,) len 141 4,503 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.9% top token ',' (28%) | t=0.25: loss x0.84 acc 13.0% (input 0.2%) | t=0.5: loss x0.52 acc 44.7% (input 54.1%) | t=0.75: loss x0.03 acc 97.9% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 4600 loss 3.624e+00 batch (455,) len 18 4,428 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.87 acc 10.5% top token ' the' (33%) | t=0.25: loss x0.82 acc 13.8% (input 0.2%) | t=0.5: loss x0.52 acc 46.5% (input 54.1%) | t=0.75: loss x0.03 acc 97.9% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 4650 loss 3.275e+00 batch (34,) len 235 4,620 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 10.4% top token ',' (35%) | t=0.25: loss x0.82 acc 15.6% (input 0.2%) | t=0.5: loss x0.53 acc 42.8% (input 54.1%) | t=0.75: loss x0.04 acc 97.7% (input 100.0%) | t=0.9: loss x0.00 acc 99.5% (input 100.0%)
+step 4700 loss 3.429e+00 batch (59,) len 137 4,512 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 10.0% top token ' the' (26%) | t=0.25: loss x0.82 acc 14.5% (input 0.2%) | t=0.5: loss x0.54 acc 42.9% (input 54.1%) | t=0.75: loss x0.03 acc 98.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 4750 loss 2.995e+00 batch (17,) len 480 4,655 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 10.7% top token ' the' (36%) | t=0.25: loss x0.83 acc 13.7% (input 0.2%) | t=0.5: loss x0.51 acc 45.6% (input 54.1%) | t=0.75: loss x0.03 acc 98.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 4800 loss 2.550e+00 batch (20,) len 407 4,674 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 10.0% top token ' the' (32%) | t=0.25: loss x0.83 acc 13.2% (input 0.2%) | t=0.5: loss x0.52 acc 46.4% (input 54.1%) | t=0.75: loss x0.03 acc 97.9% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 4850 loss 2.740e+00 batch (26,) len 310 4,635 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.0% top token ' the' (20%) | t=0.25: loss x0.84 acc 12.5% (input 0.2%) | t=0.5: loss x0.52 acc 46.5% (input 54.1%) | t=0.75: loss x0.03 acc 98.2% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 4900 loss 2.879e+00 batch (26,) len 307 4,649 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 10.0% top token ' the' (25%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.51 acc 47.5% (input 54.1%) | t=0.75: loss x0.02 acc 98.0% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 4950 loss 2.745e+00 batch (25,) len 323 4,710 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.5% top token ' the' (24%) | t=0.25: loss x0.82 acc 13.5% (input 0.2%) | t=0.5: loss x0.51 acc 46.5% (input 54.1%) | t=0.75: loss x0.03 acc 98.0% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 5000 loss 2.997e+00 batch (19,) len 412 4,560 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.0% top token ' the' (26%) | t=0.25: loss x0.83 acc 14.0% (input 0.2%) | t=0.5: loss x0.51 acc 46.7% (input 54.1%) | t=0.75: loss x0.03 acc 98.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 5050 loss 3.060e+00 batch (49,) len 165 4,564 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.2% top token '.' (14%) | t=0.25: loss x0.82 acc 13.3% (input 0.2%) | t=0.5: loss x0.51 acc 46.2% (input 54.1%) | t=0.75: loss x0.03 acc 98.0% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 5100 loss 2.830e+00 batch (26,) len 313 4,683 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.1% top token ',' (15%) | t=0.25: loss x0.83 acc 13.2% (input 0.2%) | t=0.5: loss x0.52 acc 45.6% (input 54.1%) | t=0.75: loss x0.03 acc 97.9% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 5150 loss 2.737e+00 batch (40,) len 202 4,510 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.2% top token ' the' (31%) | t=0.25: loss x0.82 acc 13.8% (input 0.2%) | t=0.5: loss x0.51 acc 48.0% (input 54.1%) | t=0.75: loss x0.03 acc 98.0% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 5200 loss 3.582e+00 batch (38,) len 212 4,505 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.7% top token ' the' (25%) | t=0.25: loss x0.82 acc 14.5% (input 0.2%) | t=0.5: loss x0.50 acc 48.2% (input 54.1%) | t=0.75: loss x0.02 acc 97.4% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 5250 loss 3.094e+00 batch (170,) len 48 4,495 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.9% top token ' the' (26%) | t=0.25: loss x0.82 acc 13.3% (input 0.2%) | t=0.5: loss x0.49 acc 48.5% (input 54.1%) | t=0.75: loss x0.02 acc 98.4% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 5300 loss 2.977e+00 batch (40,) len 200 4,579 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.9% top token ' the' (18%) | t=0.25: loss x0.83 acc 13.8% (input 0.2%) | t=0.5: loss x0.50 acc 47.5% (input 54.1%) | t=0.75: loss x0.02 acc 98.4% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 5350 loss 2.858e+00 batch (138,) len 59 4,693 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.4% top token ',' (33%) | t=0.25: loss x0.82 acc 14.5% (input 0.2%) | t=0.5: loss x0.50 acc 46.9% (input 54.1%) | t=0.75: loss x0.02 acc 98.0% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 5400 loss 3.102e+00 batch (282,) len 29 4,663 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.2% top token ',' (25%) | t=0.25: loss x0.83 acc 13.8% (input 0.2%) | t=0.5: loss x0.50 acc 45.9% (input 54.1%) | t=0.75: loss x0.02 acc 98.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 5450 loss 2.829e+00 batch (18,) len 449 4,639 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 10.0% top token ',' (28%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.51 acc 47.5% (input 54.1%) | t=0.75: loss x0.02 acc 98.4% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 5500 loss 2.591e+00 batch (28,) len 289 4,554 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 10.5% top token ',' (38%) | t=0.25: loss x0.83 acc 14.3% (input 0.2%) | t=0.5: loss x0.49 acc 48.7% (input 54.1%) | t=0.75: loss x0.02 acc 97.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 5550 loss 3.021e+00 batch (45,) len 179 4,502 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 10.4% top token ',' (29%) | t=0.25: loss x0.82 acc 15.8% (input 0.2%) | t=0.5: loss x0.50 acc 47.2% (input 54.1%) | t=0.75: loss x0.02 acc 98.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 5600 loss 2.171e+00 batch (32,) len 256 4,538 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.4% top token ' the' (19%) | t=0.25: loss x0.82 acc 14.6% (input 0.2%) | t=0.5: loss x0.50 acc 47.2% (input 54.1%) | t=0.75: loss x0.02 acc 98.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 5650 loss 2.553e+00 batch (28,) len 289 4,622 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 10.7% top token ' the' (34%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.51 acc 46.4% (input 54.1%) | t=0.75: loss x0.02 acc 98.4% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 5700 loss 2.727e+00 batch (106,) len 77 4,330 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.7% top token ' the' (26%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.50 acc 48.2% (input 54.1%) | t=0.75: loss x0.02 acc 98.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 5750 loss 2.516e+00 batch (34,) len 235 4,545 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.0% top token ' the' (29%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.49 acc 48.8% (input 54.1%) | t=0.75: loss x0.02 acc 98.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 5800 loss 2.742e+00 batch (48,) len 170 4,435 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.9% top token ' the' (30%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.49 acc 48.4% (input 54.1%) | t=0.75: loss x0.02 acc 98.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 5850 loss 2.610e+00 batch (25,) len 322 4,675 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.4% top token '.' (27%) | t=0.25: loss x0.82 acc 14.5% (input 0.2%) | t=0.5: loss x0.50 acc 48.2% (input 54.1%) | t=0.75: loss x0.02 acc 98.4% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 5900 loss 3.181e+00 batch (148,) len 55 4,660 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.2% top token ' the' (21%) | t=0.25: loss x0.82 acc 15.6% (input 0.2%) | t=0.5: loss x0.50 acc 47.9% (input 54.1%) | t=0.75: loss x0.02 acc 98.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 5950 loss 3.091e+00 batch (17,) len 465 4,617 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.9% top token ',' (25%) | t=0.25: loss x0.82 acc 15.5% (input 0.2%) | t=0.5: loss x0.49 acc 48.5% (input 54.1%) | t=0.75: loss x0.02 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 6000 loss 3.151e+00 batch (23,) len 348 4,597 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.9% top token ',' (25%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.49 acc 50.2% (input 54.1%) | t=0.75: loss x0.02 acc 98.2% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 6050 loss 3.211e+00 batch (25,) len 323 4,698 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.1% top token ' the' (31%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.49 acc 49.7% (input 54.1%) | t=0.75: loss x0.02 acc 99.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 6100 loss 3.355e+00 batch (37,) len 217 4,721 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.2% top token ' the' (38%) | t=0.25: loss x0.83 acc 14.6% (input 0.2%) | t=0.5: loss x0.50 acc 48.5% (input 54.1%) | t=0.75: loss x0.02 acc 97.9% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 6150 loss 2.420e+00 batch (23,) len 343 4,689 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.2% top token ' the' (36%) | t=0.25: loss x0.82 acc 15.3% (input 0.2%) | t=0.5: loss x0.49 acc 49.8% (input 54.1%) | t=0.75: loss x0.02 acc 98.4% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 6200 loss 2.692e+00 batch (96,) len 85 4,595 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.7% top token ' the' (23%) | t=0.25: loss x0.82 acc 14.6% (input 0.2%) | t=0.5: loss x0.50 acc 48.4% (input 54.1%) | t=0.75: loss x0.01 acc 98.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 6250 loss 2.733e+00 batch (24,) len 329 4,566 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.0% top token '.' (28%) | t=0.25: loss x0.82 acc 14.5% (input 0.2%) | t=0.5: loss x0.49 acc 48.5% (input 54.1%) | t=0.75: loss x0.01 acc 98.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 6300 loss 3.236e+00 batch (16,) len 506 4,517 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.6% top token ',' (20%) | t=0.25: loss x0.83 acc 14.0% (input 0.2%) | t=0.5: loss x0.49 acc 49.5% (input 54.1%) | t=0.75: loss x0.01 acc 98.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 6350 loss 3.447e+00 batch (33,) len 247 4,607 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.5% top token ',' (23%) | t=0.25: loss x0.83 acc 14.1% (input 0.2%) | t=0.5: loss x0.50 acc 49.8% (input 54.1%) | t=0.75: loss x0.02 acc 98.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 6400 loss 2.937e+00 batch (130,) len 63 4,671 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.0% top token ' the' (26%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.49 acc 47.7% (input 54.1%) | t=0.75: loss x0.02 acc 98.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 6450 loss 2.658e+00 batch (17,) len 473 4,590 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.4% top token ' the' (23%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.49 acc 52.1% (input 54.1%) | t=0.75: loss x0.02 acc 98.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 6500 loss 2.283e+00 batch (40,) len 201 4,682 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.9% top token ' the' (27%) | t=0.25: loss x0.83 acc 15.0% (input 0.2%) | t=0.5: loss x0.49 acc 48.4% (input 54.1%) | t=0.75: loss x0.01 acc 99.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 6550 loss 3.326e+00 batch (26,) len 310 4,538 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.2% top token ' the' (26%) | t=0.25: loss x0.82 acc 15.3% (input 0.2%) | t=0.5: loss x0.48 acc 51.0% (input 54.1%) | t=0.75: loss x0.01 acc 99.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 6600 loss 2.532e+00 batch (25,) len 325 4,660 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.9% top token ' the' (33%) | t=0.25: loss x0.83 acc 14.1% (input 0.2%) | t=0.5: loss x0.48 acc 51.2% (input 54.1%) | t=0.75: loss x0.01 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 6650 loss 2.959e+00 batch (69,) len 118 4,705 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.7% top token ',' (24%) | t=0.25: loss x0.82 acc 16.0% (input 0.2%) | t=0.5: loss x0.49 acc 48.5% (input 54.1%) | t=0.75: loss x0.01 acc 98.2% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 6700 loss 2.703e+00 batch (32,) len 253 4,592 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.6% top token ' the' (31%) | t=0.25: loss x0.82 acc 14.3% (input 0.2%) | t=0.5: loss x0.49 acc 49.2% (input 54.1%) | t=0.75: loss x0.02 acc 99.0% (input 100.0%) | t=0.9: loss x0.00 acc 99.5% (input 100.0%)
+step 6750 loss 2.683e+00 batch (60,) len 136 4,591 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.2% top token ' the' (25%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.49 acc 49.3% (input 54.1%) | t=0.75: loss x0.01 acc 99.2% (input 100.0%) | t=0.9: loss x0.01 acc 98.8% (input 100.0%)
+step 6800 loss 2.110e+00 batch (29,) len 279 4,591 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 9.0% top token ' the' (31%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.48 acc 50.5% (input 54.1%) | t=0.75: loss x0.01 acc 98.7% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 6850 loss 2.843e+00 batch (51,) len 160 4,705 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 9.2% top token ' the' (22%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.48 acc 50.0% (input 54.1%) | t=0.75: loss x0.01 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 99.5% (input 100.0%)
+step 6900 loss 2.970e+00 batch (21,) len 381 4,717 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.7% top token ',' (25%) | t=0.25: loss x0.83 acc 14.5% (input 0.2%) | t=0.5: loss x0.49 acc 49.0% (input 54.1%) | t=0.75: loss x0.01 acc 98.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 6950 loss 3.272e+00 batch (16,) len 483 4,679 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.4% top token '.' (28%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.48 acc 50.8% (input 54.1%) | t=0.75: loss x0.01 acc 98.8% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 7000 loss 3.119e+00 batch (18,) len 445 4,637 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.2% top token ' the' (27%) | t=0.25: loss x0.82 acc 13.0% (input 0.2%) | t=0.5: loss x0.48 acc 50.8% (input 54.1%) | t=0.75: loss x0.01 acc 99.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 7050 loss 2.835e+00 batch (19,) len 419 4,685 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.2% top token ',' (34%) | t=0.25: loss x0.83 acc 14.3% (input 0.2%) | t=0.5: loss x0.47 acc 51.2% (input 54.1%) | t=0.75: loss x0.01 acc 98.8% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 7100 loss 2.908e+00 batch (29,) len 282 4,626 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 7.6% top token ',' (21%) | t=0.25: loss x0.83 acc 14.1% (input 0.2%) | t=0.5: loss x0.48 acc 50.8% (input 54.1%) | t=0.75: loss x0.01 acc 98.8% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 7150 loss 2.997e+00 batch (240,) len 34 4,619 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 7.9% top token ' the' (29%) | t=0.25: loss x0.83 acc 13.3% (input 0.2%) | t=0.5: loss x0.49 acc 49.0% (input 54.1%) | t=0.75: loss x0.01 acc 98.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 7200 loss 2.810e+00 batch (17,) len 464 4,593 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.6% top token '.' (21%) | t=0.25: loss x0.83 acc 13.3% (input 0.2%) | t=0.5: loss x0.47 acc 51.8% (input 54.1%) | t=0.75: loss x0.01 acc 98.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 7250 loss 2.775e+00 batch (37,) len 216 4,702 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.9% top token ' the' (33%) | t=0.25: loss x0.82 acc 14.1% (input 0.2%) | t=0.5: loss x0.47 acc 50.3% (input 54.1%) | t=0.75: loss x0.01 acc 98.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 7300 loss 3.104e+00 batch (120,) len 68 4,578 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.5% top token ',' (29%) | t=0.25: loss x0.82 acc 14.6% (input 0.2%) | t=0.5: loss x0.47 acc 50.7% (input 54.1%) | t=0.75: loss x0.01 acc 99.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 7350 loss 2.930e+00 batch (99,) len 82 4,661 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.6% top token ' the' (28%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.46 acc 51.8% (input 54.1%) | t=0.75: loss x0.01 acc 98.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 7400 loss 2.523e+00 batch (25,) len 325 4,455 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.2% top token ' the' (26%) | t=0.25: loss x0.82 acc 14.1% (input 0.2%) | t=0.5: loss x0.47 acc 51.5% (input 54.1%) | t=0.75: loss x0.01 acc 98.7% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 7450 loss 2.613e+00 batch (29,) len 275 4,570 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.1% top token ' the' (27%) | t=0.25: loss x0.82 acc 13.8% (input 0.2%) | t=0.5: loss x0.47 acc 51.0% (input 54.1%) | t=0.75: loss x0.01 acc 98.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 7500 loss 2.904e+00 batch (25,) len 321 4,696 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.4% top token ' the' (28%) | t=0.25: loss x0.82 acc 14.0% (input 0.2%) | t=0.5: loss x0.48 acc 51.6% (input 54.1%) | t=0.75: loss x0.01 acc 98.8% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 7550 loss 2.914e+00 batch (97,) len 84 4,481 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 7.6% top token ' the' (23%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.47 acc 53.3% (input 54.1%) | t=0.75: loss x0.02 acc 98.8% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 7600 loss 2.490e+00 batch (106,) len 77 4,525 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 7.1% top token ' the' (28%) | t=0.25: loss x0.83 acc 14.5% (input 0.2%) | t=0.5: loss x0.48 acc 51.0% (input 54.1%) | t=0.75: loss x0.01 acc 98.8% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 7650 loss 2.844e+00 batch (37,) len 220 4,694 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.2% top token ' the' (26%) | t=0.25: loss x0.83 acc 14.1% (input 0.2%) | t=0.5: loss x0.47 acc 54.3% (input 54.1%) | t=0.75: loss x0.01 acc 98.8% (input 100.0%) | t=0.9: loss x0.00 acc 99.5% (input 100.0%)
+step 7700 loss 3.367e+00 batch (17,) len 474 4,566 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 7.6% top token ',' (29%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.46 acc 54.4% (input 54.1%) | t=0.75: loss x0.01 acc 99.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 7750 loss 2.909e+00 batch (240,) len 34 4,622 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.4% top token ' the' (21%) | t=0.25: loss x0.82 acc 14.3% (input 0.2%) | t=0.5: loss x0.48 acc 51.3% (input 54.1%) | t=0.75: loss x0.01 acc 98.7% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 7800 loss 3.044e+00 batch (47,) len 172 4,570 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 9.0% top token ' the' (21%) | t=0.25: loss x0.82 acc 14.5% (input 0.2%) | t=0.5: loss x0.46 acc 52.3% (input 54.1%) | t=0.75: loss x0.01 acc 99.0% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 7850 loss 2.553e+00 batch (151,) len 54 4,637 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 9.4% top token ',' (25%) | t=0.25: loss x0.82 acc 13.7% (input 0.2%) | t=0.5: loss x0.46 acc 52.6% (input 54.1%) | t=0.75: loss x0.01 acc 99.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 7900 loss 2.687e+00 batch (215,) len 38 4,606 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.0% top token ',' (24%) | t=0.25: loss x0.82 acc 15.3% (input 0.2%) | t=0.5: loss x0.48 acc 52.0% (input 54.1%) | t=0.75: loss x0.01 acc 99.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 7950 loss 2.786e+00 batch (81,) len 101 4,726 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.7% top token ',' (29%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.46 acc 52.6% (input 54.1%) | t=0.75: loss x0.01 acc 99.0% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 8000 loss 3.677e+00 batch (18,) len 452 4,622 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.4% top token ' the' (28%) | t=0.25: loss x0.82 acc 14.0% (input 0.2%) | t=0.5: loss x0.48 acc 50.3% (input 54.1%) | t=0.75: loss x0.02 acc 98.8% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 8050 loss 2.128e+00 batch (17,) len 478 4,477 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.9% top token ' the' (27%) | t=0.25: loss x0.83 acc 14.8% (input 0.2%) | t=0.5: loss x0.45 acc 52.8% (input 54.1%) | t=0.75: loss x0.01 acc 98.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 8100 loss 2.356e+00 batch (60,) len 135 4,549 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.4% top token ',' (30%) | t=0.25: loss x0.83 acc 13.7% (input 0.2%) | t=0.5: loss x0.46 acc 53.9% (input 54.1%) | t=0.75: loss x0.01 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 8150 loss 3.183e+00 batch (22,) len 361 4,667 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.9% top token '.' (20%) | t=0.25: loss x0.83 acc 14.5% (input 0.2%) | t=0.5: loss x0.45 acc 53.3% (input 54.1%) | t=0.75: loss x0.01 acc 98.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 8200 loss 3.552e+00 batch (20,) len 404 4,630 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.0% top token ',' (27%) | t=0.25: loss x0.82 acc 14.5% (input 0.2%) | t=0.5: loss x0.46 acc 51.3% (input 54.1%) | t=0.75: loss x0.01 acc 99.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 8250 loss 2.196e+00 batch (26,) len 310 4,609 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.2% top token '.' (33%) | t=0.25: loss x0.82 acc 14.6% (input 0.2%) | t=0.5: loss x0.45 acc 53.3% (input 54.1%) | t=0.75: loss x0.01 acc 99.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 8300 loss 2.709e+00 batch (32,) len 256 4,642 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 9.5% top token ' the' (21%) | t=0.25: loss x0.83 acc 14.5% (input 0.2%) | t=0.5: loss x0.48 acc 50.0% (input 54.1%) | t=0.75: loss x0.01 acc 98.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 8350 loss 2.534e+00 batch (82,) len 99 4,657 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.4% top token '.' (26%) | t=0.25: loss x0.83 acc 14.0% (input 0.2%) | t=0.5: loss x0.46 acc 51.8% (input 54.1%) | t=0.75: loss x0.01 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 8400 loss 2.962e+00 batch (107,) len 76 4,576 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.9% top token ' the' (25%) | t=0.25: loss x0.82 acc 14.3% (input 0.2%) | t=0.5: loss x0.45 acc 53.3% (input 54.1%) | t=0.75: loss x0.01 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 8450 loss 2.275e+00 batch (80,) len 102 4,555 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.5% top token ',' (24%) | t=0.25: loss x0.83 acc 14.3% (input 0.2%) | t=0.5: loss x0.46 acc 52.8% (input 54.1%) | t=0.75: loss x0.01 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 8500 loss 3.147e+00 batch (264,) len 31 4,570 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 7.6% top token ',' (19%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.46 acc 51.8% (input 54.1%) | t=0.75: loss x0.01 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 8550 loss 2.950e+00 batch (58,) len 140 4,670 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.2% top token ' the' (22%) | t=0.25: loss x0.82 acc 15.1% (input 0.2%) | t=0.5: loss x0.47 acc 52.8% (input 54.1%) | t=0.75: loss x0.01 acc 98.8% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 8600 loss 2.643e+00 batch (67,) len 121 4,684 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.1% top token ',' (21%) | t=0.25: loss x0.83 acc 13.8% (input 0.2%) | t=0.5: loss x0.45 acc 53.5% (input 54.1%) | t=0.75: loss x0.01 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 8650 loss 2.941e+00 batch (33,) len 245 4,650 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.4% top token ' the' (29%) | t=0.25: loss x0.83 acc 14.0% (input 0.2%) | t=0.5: loss x0.48 acc 50.3% (input 54.1%) | t=0.75: loss x0.01 acc 99.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 8700 loss 2.537e+00 batch (210,) len 39 4,645 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.6% top token ' the' (21%) | t=0.25: loss x0.82 acc 13.8% (input 0.2%) | t=0.5: loss x0.46 acc 52.5% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 8750 loss 3.290e+00 batch (16,) len 507 4,624 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.1% top token ' the' (24%) | t=0.25: loss x0.83 acc 15.5% (input 0.2%) | t=0.5: loss x0.46 acc 50.8% (input 54.1%) | t=0.75: loss x0.01 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 8800 loss 2.875e+00 batch (18,) len 454 4,672 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.1% top token ' the' (24%) | t=0.25: loss x0.82 acc 14.0% (input 0.2%) | t=0.5: loss x0.48 acc 50.5% (input 54.1%) | t=0.75: loss x0.01 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 8850 loss 2.553e+00 batch (18,) len 432 4,703 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.1% top token ',' (24%) | t=0.25: loss x0.82 acc 15.1% (input 0.2%) | t=0.5: loss x0.46 acc 53.1% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 8900 loss 1.951e+00 batch (19,) len 429 4,642 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.1% top token ' the' (27%) | t=0.25: loss x0.83 acc 14.6% (input 0.2%) | t=0.5: loss x0.45 acc 52.6% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 8950 loss 3.677e+00 batch (20,) len 403 4,592 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.4% top token ' the' (27%) | t=0.25: loss x0.83 acc 15.1% (input 0.2%) | t=0.5: loss x0.45 acc 54.1% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 9000 loss 2.220e+00 batch (21,) len 381 4,483 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.4% top token ',' (30%) | t=0.25: loss x0.82 acc 14.1% (input 0.2%) | t=0.5: loss x0.44 acc 54.8% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 9050 loss 2.839e+00 batch (23,) len 352 4,614 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.1% top token ',' (22%) | t=0.25: loss x0.83 acc 14.3% (input 0.2%) | t=0.5: loss x0.46 acc 53.3% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 9100 loss 2.917e+00 batch (20,) len 409 4,599 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.7% top token ' the' (30%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.45 acc 53.3% (input 54.1%) | t=0.75: loss x0.01 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 9150 loss 2.787e+00 batch (30,) len 271 4,590 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.4% top token ' the' (21%) | t=0.25: loss x0.83 acc 15.0% (input 0.2%) | t=0.5: loss x0.45 acc 53.9% (input 54.1%) | t=0.75: loss x0.01 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 9200 loss 3.072e+00 batch (20,) len 403 4,377 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.6% top token ',' (23%) | t=0.25: loss x0.83 acc 15.0% (input 0.2%) | t=0.5: loss x0.45 acc 53.8% (input 54.1%) | t=0.75: loss x0.01 acc 99.5% (input 100.0%) | t=0.9: loss x0.03 acc 97.2% (input 100.0%)
+step 9250 loss 2.873e+00 batch (50,) len 163 4,652 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.0% top token ' the' (21%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.47 acc 50.8% (input 54.1%) | t=0.75: loss x0.01 acc 99.2% (input 100.0%) | t=0.9: loss x0.01 acc 99.2% (input 100.0%)
+step 9300 loss 3.184e+00 batch (32,) len 249 4,629 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.4% top token ' the' (25%) | t=0.25: loss x0.82 acc 15.1% (input 0.2%) | t=0.5: loss x0.47 acc 51.8% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 9350 loss 2.933e+00 batch (199,) len 41 4,607 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.2% top token ',' (19%) | t=0.25: loss x0.82 acc 15.5% (input 0.2%) | t=0.5: loss x0.46 acc 53.3% (input 54.1%) | t=0.75: loss x0.01 acc 99.2% (input 100.0%) | t=0.9: loss x0.01 acc 99.2% (input 100.0%)
+step 9400 loss 3.338e+00 batch (455,) len 18 4,650 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.5% top token ' the' (30%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.46 acc 53.1% (input 54.1%) | t=0.75: loss x0.01 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 9450 loss 2.768e+00 batch (45,) len 182 4,584 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.0% top token ' the' (27%) | t=0.25: loss x0.82 acc 13.7% (input 0.2%) | t=0.5: loss x0.46 acc 53.0% (input 54.1%) | t=0.75: loss x0.01 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 9500 loss 3.029e+00 batch (17,) len 456 4,702 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.4% top token ' the' (30%) | t=0.25: loss x0.82 acc 15.3% (input 0.2%) | t=0.5: loss x0.46 acc 52.6% (input 54.1%) | t=0.75: loss x0.01 acc 98.8% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 9550 loss 2.081e+00 batch (28,) len 291 4,763 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.2% top token ' the' (27%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.47 acc 52.3% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 9600 loss 2.775e+00 batch (34,) len 240 4,623 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.4% top token ' the' (24%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.43 acc 56.2% (input 54.1%) | t=0.75: loss x0.01 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 9650 loss 2.823e+00 batch (24,) len 340 4,459 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.0% top token ' the' (23%) | t=0.25: loss x0.81 acc 14.5% (input 0.2%) | t=0.5: loss x0.45 acc 53.9% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 9700 loss 2.632e+00 batch (68,) len 119 4,642 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.7% top token ',' (24%) | t=0.25: loss x0.81 acc 15.1% (input 0.2%) | t=0.5: loss x0.44 acc 53.5% (input 54.1%) | t=0.75: loss x0.01 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 9750 loss 2.121e+00 batch (39,) len 209 4,605 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.0% top token ' the' (24%) | t=0.25: loss x0.82 acc 14.1% (input 0.2%) | t=0.5: loss x0.45 acc 54.1% (input 54.1%) | t=0.75: loss x0.01 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 9800 loss 2.713e+00 batch (23,) len 348 4,666 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.6% top token ' the' (25%) | t=0.25: loss x0.82 acc 16.1% (input 0.2%) | t=0.5: loss x0.45 acc 53.8% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 9850 loss 3.073e+00 batch (18,) len 444 4,491 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.0% top token ',' (29%) | t=0.25: loss x0.81 acc 15.0% (input 0.2%) | t=0.5: loss x0.45 acc 54.8% (input 54.1%) | t=0.75: loss x0.01 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 9900 loss 2.868e+00 batch (33,) len 247 4,666 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.7% top token '.' (19%) | t=0.25: loss x0.82 acc 14.5% (input 0.2%) | t=0.5: loss x0.44 acc 54.4% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 9950 loss 2.691e+00 batch (17,) len 479 4,611 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.0% top token ' the' (27%) | t=0.25: loss x0.82 acc 15.5% (input 0.2%) | t=0.5: loss x0.44 acc 55.6% (input 54.1%) | t=0.75: loss x0.01 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 10000 loss 2.561e+00 batch (154,) len 53 4,714 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.7% top token '.' (25%) | t=0.25: loss x0.82 acc 15.3% (input 0.2%) | t=0.5: loss x0.44 acc 56.1% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 10050 loss 2.742e+00 batch (26,) len 314 4,502 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.7% top token ' the' (25%) | t=0.25: loss x0.82 acc 15.5% (input 0.2%) | t=0.5: loss x0.43 acc 57.1% (input 54.1%) | t=0.75: loss x0.01 acc 99.0% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 10100 loss 2.367e+00 batch (67,) len 121 4,649 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.0% top token ' the' (28%) | t=0.25: loss x0.82 acc 15.6% (input 0.2%) | t=0.5: loss x0.44 acc 56.7% (input 54.1%) | t=0.75: loss x0.01 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 10150 loss 2.711e+00 batch (20,) len 400 4,481 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.9% top token ',' (23%) | t=0.25: loss x0.82 acc 15.1% (input 0.2%) | t=0.5: loss x0.44 acc 53.9% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 10200 loss 2.591e+00 batch (35,) len 232 4,681 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.7% top token '.' (26%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.43 acc 55.4% (input 54.1%) | t=0.75: loss x0.01 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 10250 loss 2.756e+00 batch (106,) len 77 4,653 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.1% top token ' the' (25%) | t=0.25: loss x0.81 acc 15.8% (input 0.2%) | t=0.5: loss x0.42 acc 58.4% (input 54.1%) | t=0.75: loss x0.01 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 10300 loss 3.073e+00 batch (41,) len 198 4,526 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.4% top token ',' (26%) | t=0.25: loss x0.81 acc 15.3% (input 0.2%) | t=0.5: loss x0.43 acc 56.1% (input 54.1%) | t=0.75: loss x0.01 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 10350 loss 2.940e+00 batch (146,) len 56 4,544 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.9% top token ' the' (25%) | t=0.25: loss x0.81 acc 15.1% (input 0.2%) | t=0.5: loss x0.43 acc 56.2% (input 54.1%) | t=0.75: loss x0.01 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 10400 loss 2.929e+00 batch (113,) len 72 4,685 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.0% top token ' the' (32%) | t=0.25: loss x0.81 acc 15.8% (input 0.2%) | t=0.5: loss x0.43 acc 55.6% (input 54.1%) | t=0.75: loss x0.01 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 10450 loss 2.951e+00 batch (36,) len 225 4,643 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.2% top token '.' (24%) | t=0.25: loss x0.82 acc 16.0% (input 0.2%) | t=0.5: loss x0.44 acc 57.1% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 10500 loss 1.926e+00 batch (16,) len 496 4,553 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.9% top token ' the' (29%) | t=0.25: loss x0.81 acc 16.9% (input 0.2%) | t=0.5: loss x0.43 acc 56.6% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 10550 loss 2.952e+00 batch (85,) len 96 4,576 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.4% top token ' the' (26%) | t=0.25: loss x0.81 acc 16.8% (input 0.2%) | t=0.5: loss x0.43 acc 56.6% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 10600 loss 2.633e+00 batch (167,) len 49 4,534 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.7% top token ' the' (32%) | t=0.25: loss x0.81 acc 16.8% (input 0.2%) | t=0.5: loss x0.43 acc 57.1% (input 54.1%) | t=0.75: loss x0.01 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 10650 loss 2.384e+00 batch (30,) len 266 4,720 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.2% top token ' the' (40%) | t=0.25: loss x0.81 acc 16.0% (input 0.2%) | t=0.5: loss x0.45 acc 52.3% (input 54.1%) | t=0.75: loss x0.01 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 10700 loss 3.116e+00 batch (134,) len 61 4,591 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.9% top token ' the' (31%) | t=0.25: loss x0.81 acc 17.3% (input 0.2%) | t=0.5: loss x0.43 acc 56.7% (input 54.1%) | t=0.75: loss x0.01 acc 99.5% (input 100.0%) | t=0.9: loss x0.01 acc 99.2% (input 100.0%)
+step 10750 loss 2.780e+00 batch (37,) len 217 4,672 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.2% top token ' the' (25%) | t=0.25: loss x0.81 acc 16.4% (input 0.2%) | t=0.5: loss x0.43 acc 56.2% (input 54.1%) | t=0.75: loss x0.01 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 10800 loss 2.224e+00 batch (17,) len 471 4,672 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.7% top token '.' (29%) | t=0.25: loss x0.82 acc 16.4% (input 0.2%) | t=0.5: loss x0.43 acc 56.6% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 10850 loss 3.577e+00 batch (16,) len 496 4,597 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.2% top token ' the' (29%) | t=0.25: loss x0.82 acc 15.5% (input 0.2%) | t=0.5: loss x0.43 acc 55.6% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 99.5% (input 100.0%)
+step 10900 loss 3.087e+00 batch (19,) len 418 4,562 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.6% top token ' the' (24%) | t=0.25: loss x0.81 acc 17.4% (input 0.2%) | t=0.5: loss x0.44 acc 56.1% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 10950 loss 2.643e+00 batch (87,) len 94 4,662 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.5% top token ' the' (35%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.44 acc 55.1% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 11000 loss 2.852e+00 batch (221,) len 37 4,675 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.9% top token ' the' (36%) | t=0.25: loss x0.81 acc 15.1% (input 0.2%) | t=0.5: loss x0.45 acc 54.6% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 11050 loss 2.861e+00 batch (16,) len 484 4,712 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.6% top token ' the' (29%) | t=0.25: loss x0.82 acc 13.8% (input 0.2%) | t=0.5: loss x0.43 acc 56.4% (input 54.1%) | t=0.75: loss x0.01 acc 99.0% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 11100 loss 2.236e+00 batch (16,) len 484 4,584 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.9% top token ' the' (30%) | t=0.25: loss x0.82 acc 15.3% (input 0.2%) | t=0.5: loss x0.44 acc 56.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 11150 loss 2.476e+00 batch (32,) len 254 4,583 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.6% top token '.' (28%) | t=0.25: loss x0.82 acc 15.3% (input 0.2%) | t=0.5: loss x0.44 acc 56.6% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 11200 loss 2.805e+00 batch (33,) len 243 4,688 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.7% top token ' the' (24%) | t=0.25: loss x0.82 acc 15.5% (input 0.2%) | t=0.5: loss x0.43 acc 58.1% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 11250 loss 3.035e+00 batch (72,) len 113 4,501 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.7% top token ' the' (27%) | t=0.25: loss x0.82 acc 15.3% (input 0.2%) | t=0.5: loss x0.42 acc 58.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.04 acc 95.9% (input 100.0%)
+step 11300 loss 2.292e+00 batch (27,) len 298 4,721 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.7% top token ' the' (28%) | t=0.25: loss x0.82 acc 16.0% (input 0.2%) | t=0.5: loss x0.43 acc 56.4% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.01 acc 99.2% (input 100.0%)
+step 11350 loss 2.468e+00 batch (22,) len 359 4,592 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.9% top token ' the' (24%) | t=0.25: loss x0.82 acc 15.6% (input 0.2%) | t=0.5: loss x0.44 acc 54.9% (input 54.1%) | t=0.75: loss x0.01 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 11400 loss 2.175e+00 batch (18,) len 454 4,534 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.0% top token ' the' (31%) | t=0.25: loss x0.82 acc 15.5% (input 0.2%) | t=0.5: loss x0.43 acc 56.9% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 11450 loss 3.174e+00 batch (17,) len 472 4,673 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.0% top token '.' (21%) | t=0.25: loss x0.82 acc 15.6% (input 0.2%) | t=0.5: loss x0.44 acc 55.4% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 11500 loss 2.391e+00 batch (45,) len 179 4,533 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.2% top token ' the' (27%) | t=0.25: loss x0.81 acc 15.5% (input 0.2%) | t=0.5: loss x0.43 acc 57.6% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 11550 loss 2.567e+00 batch (24,) len 328 4,584 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.7% top token ',' (26%) | t=0.25: loss x0.81 acc 14.8% (input 0.2%) | t=0.5: loss x0.42 acc 57.4% (input 54.1%) | t=0.75: loss x0.01 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 11600 loss 2.569e+00 batch (23,) len 343 4,671 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.2% top token ' the' (26%) | t=0.25: loss x0.81 acc 14.8% (input 0.2%) | t=0.5: loss x0.43 acc 56.2% (input 54.1%) | t=0.75: loss x0.01 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 11650 loss 2.648e+00 batch (68,) len 120 4,747 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.6% top token ',' (22%) | t=0.25: loss x0.82 acc 15.1% (input 0.2%) | t=0.5: loss x0.44 acc 57.1% (input 54.1%) | t=0.75: loss x0.01 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 11700 loss 2.523e+00 batch (21,) len 378 4,381 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 10.0% top token ' the' (19%) | t=0.25: loss x0.82 acc 15.5% (input 0.2%) | t=0.5: loss x0.43 acc 58.7% (input 54.1%) | t=0.75: loss x0.01 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 11750 loss 2.767e+00 batch (24,) len 340 4,724 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.1% top token ' the' (34%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.43 acc 59.4% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 11800 loss 2.952e+00 batch (73,) len 112 4,585 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.0% top token ',' (19%) | t=0.25: loss x0.82 acc 15.3% (input 0.2%) | t=0.5: loss x0.41 acc 59.0% (input 54.1%) | t=0.75: loss x0.01 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 11850 loss 2.255e+00 batch (19,) len 414 4,542 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.9% top token ',' (24%) | t=0.25: loss x0.81 acc 14.3% (input 0.2%) | t=0.5: loss x0.42 acc 58.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 11900 loss 2.680e+00 batch (66,) len 124 4,642 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.6% top token ' the' (37%) | t=0.25: loss x0.82 acc 14.1% (input 0.2%) | t=0.5: loss x0.43 acc 55.6% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 11950 loss 2.673e+00 batch (29,) len 276 4,721 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.2% top token ' the' (25%) | t=0.25: loss x0.82 acc 14.0% (input 0.2%) | t=0.5: loss x0.42 acc 59.0% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 12000 loss 2.540e+00 batch (68,) len 119 4,675 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 10.0% top token ',' (21%) | t=0.25: loss x0.82 acc 14.3% (input 0.2%) | t=0.5: loss x0.42 acc 59.5% (input 54.1%) | t=0.75: loss x0.00 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 12050 loss 2.654e+00 batch (117,) len 70 4,671 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.2% top token ' the' (26%) | t=0.25: loss x0.82 acc 15.8% (input 0.2%) | t=0.5: loss x0.43 acc 56.7% (input 54.1%) | t=0.75: loss x0.01 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 12100 loss 2.722e+00 batch (18,) len 437 4,642 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.4% top token ' the' (25%) | t=0.25: loss x0.82 acc 15.5% (input 0.2%) | t=0.5: loss x0.42 acc 58.6% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 12150 loss 2.652e+00 batch (26,) len 313 4,645 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.9% top token ' the' (29%) | t=0.25: loss x0.82 acc 14.6% (input 0.2%) | t=0.5: loss x0.43 acc 57.6% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 12200 loss 1.569e+00 batch (16,) len 486 4,675 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.9% top token ' the' (32%) | t=0.25: loss x0.82 acc 14.6% (input 0.2%) | t=0.5: loss x0.43 acc 58.4% (input 54.1%) | t=0.75: loss x0.00 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 12250 loss 2.846e+00 batch (341,) len 24 4,524 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.0% top token ' the' (32%) | t=0.25: loss x0.82 acc 15.6% (input 0.2%) | t=0.5: loss x0.41 acc 59.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 12300 loss 3.533e+00 batch (47,) len 173 4,740 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.2% top token ' the' (29%) | t=0.25: loss x0.82 acc 15.3% (input 0.2%) | t=0.5: loss x0.43 acc 58.2% (input 54.1%) | t=0.75: loss x0.01 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 12350 loss 2.573e+00 batch (58,) len 141 4,608 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.7% top token ' the' (39%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.41 acc 60.5% (input 54.1%) | t=0.75: loss x0.01 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 12400 loss 1.905e+00 batch (25,) len 327 4,682 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.9% top token ',' (23%) | t=0.25: loss x0.82 acc 15.3% (input 0.2%) | t=0.5: loss x0.41 acc 57.9% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 12450 loss 2.237e+00 batch (16,) len 503 4,635 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.7% top token ' the' (25%) | t=0.25: loss x0.81 acc 15.8% (input 0.2%) | t=0.5: loss x0.43 acc 59.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 12500 loss 2.559e+00 batch (29,) len 281 4,495 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.7% top token '.' (25%) | t=0.25: loss x0.82 acc 14.1% (input 0.2%) | t=0.5: loss x0.43 acc 58.2% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 12550 loss 2.498e+00 batch (16,) len 504 4,421 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.9% top token ' the' (35%) | t=0.25: loss x0.82 acc 14.3% (input 0.2%) | t=0.5: loss x0.42 acc 60.4% (input 54.1%) | t=0.75: loss x0.01 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 12600 loss 2.974e+00 batch (112,) len 73 4,647 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.4% top token ' the' (41%) | t=0.25: loss x0.81 acc 15.6% (input 0.2%) | t=0.5: loss x0.41 acc 60.2% (input 54.1%) | t=0.75: loss x0.01 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 12650 loss 2.733e+00 batch (50,) len 162 4,567 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.9% top token ' the' (34%) | t=0.25: loss x0.81 acc 14.5% (input 0.2%) | t=0.5: loss x0.42 acc 57.9% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 12700 loss 2.797e+00 batch (143,) len 57 4,645 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.0% top token ' the' (39%) | t=0.25: loss x0.81 acc 16.3% (input 0.2%) | t=0.5: loss x0.41 acc 59.9% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 12750 loss 2.661e+00 batch (199,) len 41 4,746 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.6% top token ' the' (23%) | t=0.25: loss x0.81 acc 15.6% (input 0.2%) | t=0.5: loss x0.41 acc 60.2% (input 54.1%) | t=0.75: loss x0.01 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 12800 loss 2.566e+00 batch (110,) len 74 4,672 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.2% top token ' the' (25%) | t=0.25: loss x0.81 acc 16.4% (input 0.2%) | t=0.5: loss x0.42 acc 58.9% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 12850 loss 2.634e+00 batch (29,) len 278 4,526 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.6% top token ' the' (36%) | t=0.25: loss x0.81 acc 17.1% (input 0.2%) | t=0.5: loss x0.41 acc 61.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 12900 loss 2.429e+00 batch (24,) len 331 4,531 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.6% top token ',' (24%) | t=0.25: loss x0.82 acc 15.6% (input 0.2%) | t=0.5: loss x0.41 acc 59.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 12950 loss 2.616e+00 batch (53,) len 153 4,526 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 7.9% top token ',' (21%) | t=0.25: loss x0.81 acc 16.1% (input 0.2%) | t=0.5: loss x0.41 acc 58.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 13000 loss 2.562e+00 batch (23,) len 350 4,664 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.1% top token ' the' (23%) | t=0.25: loss x0.81 acc 17.1% (input 0.2%) | t=0.5: loss x0.41 acc 61.5% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 13050 loss 1.932e+00 batch (21,) len 388 4,581 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 7.9% top token ' the' (33%) | t=0.25: loss x0.82 acc 16.4% (input 0.2%) | t=0.5: loss x0.42 acc 59.4% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 13100 loss 3.004e+00 batch (36,) len 225 4,716 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.9% top token ' the' (24%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.42 acc 59.0% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 13150 loss 2.562e+00 batch (32,) len 253 4,661 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.1% top token '.' (20%) | t=0.25: loss x0.82 acc 15.8% (input 0.2%) | t=0.5: loss x0.41 acc 58.4% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 13200 loss 2.115e+00 batch (69,) len 118 4,574 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.1% top token ' the' (21%) | t=0.25: loss x0.82 acc 15.3% (input 0.2%) | t=0.5: loss x0.42 acc 59.4% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 13250 loss 2.458e+00 batch (52,) len 155 4,358 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.1% top token ',' (30%) | t=0.25: loss x0.82 acc 15.5% (input 0.2%) | t=0.5: loss x0.40 acc 60.0% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 13300 loss 2.854e+00 batch (174,) len 47 4,591 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.2% top token '.' (26%) | t=0.25: loss x0.82 acc 14.5% (input 0.2%) | t=0.5: loss x0.42 acc 58.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 13350 loss 2.168e+00 batch (33,) len 245 4,690 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.4% top token ' the' (25%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.42 acc 58.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 13400 loss 2.741e+00 batch (17,) len 458 4,698 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.2% top token ' the' (28%) | t=0.25: loss x0.82 acc 15.6% (input 0.2%) | t=0.5: loss x0.41 acc 59.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 13450 loss 1.241e+00 batch (16,) len 493 4,654 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.6% top token ',' (29%) | t=0.25: loss x0.82 acc 14.0% (input 0.2%) | t=0.5: loss x0.42 acc 59.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 13500 loss 3.555e+00 batch (20,) len 404 4,584 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.2% top token ' the' (26%) | t=0.25: loss x0.82 acc 13.8% (input 0.2%) | t=0.5: loss x0.42 acc 58.2% (input 54.1%) | t=0.75: loss x0.01 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 13550 loss 2.228e+00 batch (44,) len 185 4,551 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 7.9% top token ' the' (38%) | t=0.25: loss x0.82 acc 15.3% (input 0.2%) | t=0.5: loss x0.41 acc 60.4% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 13600 loss 2.702e+00 batch (75,) len 108 4,640 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.4% top token ' the' (23%) | t=0.25: loss x0.82 acc 15.3% (input 0.2%) | t=0.5: loss x0.41 acc 59.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 13650 loss 2.489e+00 batch (16,) len 492 4,515 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 6.4% top token ' the' (25%) | t=0.25: loss x0.82 acc 14.3% (input 0.2%) | t=0.5: loss x0.40 acc 60.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 13700 loss 2.328e+00 batch (25,) len 324 4,644 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.1% top token ' the' (21%) | t=0.25: loss x0.82 acc 14.6% (input 0.2%) | t=0.5: loss x0.40 acc 62.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 13750 loss 2.134e+00 batch (68,) len 119 4,650 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.7% top token ' the' (19%) | t=0.25: loss x0.82 acc 15.5% (input 0.2%) | t=0.5: loss x0.42 acc 60.4% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 13800 loss 2.231e+00 batch (102,) len 80 4,565 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.6% top token ' the' (30%) | t=0.25: loss x0.83 acc 15.0% (input 0.2%) | t=0.5: loss x0.42 acc 56.4% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 13850 loss 2.364e+00 batch (75,) len 108 4,545 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.7% top token ' the' (31%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.42 acc 59.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 13900 loss 2.451e+00 batch (18,) len 455 4,661 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.0% top token ' the' (29%) | t=0.25: loss x0.83 acc 14.6% (input 0.2%) | t=0.5: loss x0.43 acc 57.4% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 13950 loss 2.656e+00 batch (167,) len 49 4,652 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.7% top token ' the' (26%) | t=0.25: loss x0.82 acc 14.6% (input 0.2%) | t=0.5: loss x0.43 acc 58.1% (input 54.1%) | t=0.75: loss x0.01 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 14000 loss 2.343e+00 batch (18,) len 444 4,646 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.4% top token ',' (24%) | t=0.25: loss x0.82 acc 14.1% (input 0.2%) | t=0.5: loss x0.41 acc 57.9% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 14050 loss 2.669e+00 batch (256,) len 32 4,500 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.2% top token ',' (29%) | t=0.25: loss x0.82 acc 15.6% (input 0.2%) | t=0.5: loss x0.40 acc 59.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 14100 loss 1.551e+00 batch (30,) len 272 4,592 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.7% top token ' the' (19%) | t=0.25: loss x0.82 acc 14.0% (input 0.2%) | t=0.5: loss x0.41 acc 59.5% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 14150 loss 2.507e+00 batch (51,) len 160 4,587 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.6% top token '.' (24%) | t=0.25: loss x0.82 acc 14.1% (input 0.2%) | t=0.5: loss x0.40 acc 61.0% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 14200 loss 3.927e+00 batch (22,) len 364 4,617 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.4% top token ',' (36%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.40 acc 60.4% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 14250 loss 3.053e+00 batch (17,) len 468 4,615 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.5% top token ' the' (39%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.41 acc 60.0% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 14300 loss 2.387e+00 batch (16,) len 510 4,759 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.6% top token ' the' (22%) | t=0.25: loss x0.81 acc 16.1% (input 0.2%) | t=0.5: loss x0.42 acc 57.1% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 14350 loss 3.365e+00 batch (17,) len 471 4,566 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.6% top token '.' (28%) | t=0.25: loss x0.82 acc 15.1% (input 0.2%) | t=0.5: loss x0.41 acc 59.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 14400 loss 3.689e+00 batch (16,) len 512 4,503 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.2% top token ' the' (23%) | t=0.25: loss x0.81 acc 15.1% (input 0.2%) | t=0.5: loss x0.40 acc 59.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 14450 loss 2.370e+00 batch (35,) len 230 4,567 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.6% top token ' the' (34%) | t=0.25: loss x0.82 acc 15.1% (input 0.2%) | t=0.5: loss x0.41 acc 57.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 14500 loss 2.633e+00 batch (18,) len 443 4,657 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.9% top token ' the' (27%) | t=0.25: loss x0.82 acc 15.1% (input 0.2%) | t=0.5: loss x0.41 acc 59.5% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 14550 loss 2.830e+00 batch (35,) len 231 4,625 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.4% top token ' the' (21%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.41 acc 59.4% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 14600 loss 1.975e+00 batch (25,) len 325 4,621 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.2% top token ' the' (27%) | t=0.25: loss x0.81 acc 13.8% (input 0.2%) | t=0.5: loss x0.41 acc 59.9% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 14650 loss 3.186e+00 batch (29,) len 277 4,547 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.5% top token ' the' (38%) | t=0.25: loss x0.81 acc 15.1% (input 0.2%) | t=0.5: loss x0.40 acc 61.0% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 14700 loss 2.636e+00 batch (16,) len 485 4,587 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.9% top token ' the' (38%) | t=0.25: loss x0.82 acc 14.6% (input 0.2%) | t=0.5: loss x0.42 acc 59.9% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 14750 loss 3.201e+00 batch (17,) len 477 4,601 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 7.9% top token ' the' (22%) | t=0.25: loss x0.82 acc 15.5% (input 0.2%) | t=0.5: loss x0.40 acc 61.8% (input 54.1%) | t=0.75: loss x0.00 acc 100.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 14800 loss 1.650e+00 batch (24,) len 339 4,607 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.9% top token '.' (21%) | t=0.25: loss x0.82 acc 13.3% (input 0.2%) | t=0.5: loss x0.41 acc 58.9% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 14850 loss 1.876e+00 batch (30,) len 270 4,644 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.9% top token ' the' (34%) | t=0.25: loss x0.82 acc 15.1% (input 0.2%) | t=0.5: loss x0.41 acc 60.4% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.01 acc 99.0% (input 100.0%)
+step 14900 loss 2.187e+00 batch (24,) len 333 4,483 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.2% top token ',' (28%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.42 acc 59.4% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 99.7% (input 100.0%)
+step 14950 loss 2.131e+00 batch (33,) len 243 4,568 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.4% top token ' the' (24%) | t=0.25: loss x0.82 acc 15.6% (input 0.2%) | t=0.5: loss x0.41 acc 60.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 15000 loss 2.228e+00 batch (47,) len 171 4,663 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.7% top token ' the' (29%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.41 acc 59.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 15050 loss 2.099e+00 batch (43,) len 187 4,447 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.2% top token ' the' (22%) | t=0.25: loss x0.82 acc 14.6% (input 0.2%) | t=0.5: loss x0.40 acc 60.4% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 15100 loss 2.822e+00 batch (36,) len 223 4,595 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.4% top token ' the' (33%) | t=0.25: loss x0.81 acc 14.5% (input 0.2%) | t=0.5: loss x0.41 acc 59.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 15150 loss 2.760e+00 batch (103,) len 79 4,565 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.1% top token ' the' (24%) | t=0.25: loss x0.82 acc 14.0% (input 0.2%) | t=0.5: loss x0.40 acc 61.8% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 15200 loss 2.168e+00 batch (45,) len 179 4,566 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.7% top token '.' (26%) | t=0.25: loss x0.82 acc 13.0% (input 0.2%) | t=0.5: loss x0.41 acc 58.1% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 15250 loss 2.073e+00 batch (47,) len 174 4,678 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.7% top token ' the' (41%) | t=0.25: loss x0.82 acc 14.5% (input 0.2%) | t=0.5: loss x0.40 acc 62.5% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 15300 loss 1.904e+00 batch (35,) len 229 4,643 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.5% top token ',' (29%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.41 acc 59.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 15350 loss 2.541e+00 batch (16,) len 499 4,592 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.9% top token ',' (23%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.40 acc 60.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 15400 loss 2.475e+00 batch (24,) len 335 4,680 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.7% top token ' the' (27%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.42 acc 59.4% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 15450 loss 1.837e+00 batch (24,) len 328 4,603 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.9% top token ' the' (28%) | t=0.25: loss x0.82 acc 16.0% (input 0.2%) | t=0.5: loss x0.40 acc 60.0% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 15500 loss 2.475e+00 batch (24,) len 328 4,565 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.5% top token ' the' (33%) | t=0.25: loss x0.83 acc 14.8% (input 0.2%) | t=0.5: loss x0.42 acc 56.6% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 15550 loss 2.773e+00 batch (21,) len 378 4,600 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.9% top token ' the' (34%) | t=0.25: loss x0.82 acc 13.7% (input 0.2%) | t=0.5: loss x0.40 acc 60.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 15600 loss 2.423e+00 batch (19,) len 415 4,675 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.4% top token ' the' (36%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.40 acc 60.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 15650 loss 1.795e+00 batch (16,) len 490 4,678 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.5% top token ' the' (34%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.42 acc 59.5% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 15700 loss 1.812e+00 batch (16,) len 508 4,558 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.5% top token ' the' (42%) | t=0.25: loss x0.82 acc 15.6% (input 0.2%) | t=0.5: loss x0.40 acc 60.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 15750 loss 2.222e+00 batch (47,) len 174 4,536 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.9% top token ' the' (23%) | t=0.25: loss x0.82 acc 15.1% (input 0.2%) | t=0.5: loss x0.40 acc 61.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 15800 loss 2.184e+00 batch (32,) len 253 4,608 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.0% top token '.' (26%) | t=0.25: loss x0.82 acc 15.3% (input 0.2%) | t=0.5: loss x0.40 acc 61.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 15850 loss 1.742e+00 batch (25,) len 318 4,616 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.7% top token ' the' (27%) | t=0.25: loss x0.82 acc 15.6% (input 0.2%) | t=0.5: loss x0.39 acc 60.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 15900 loss 2.851e+00 batch (44,) len 185 4,712 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.4% top token ' the' (27%) | t=0.25: loss x0.82 acc 15.5% (input 0.2%) | t=0.5: loss x0.40 acc 61.5% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 15950 loss 3.088e+00 batch (17,) len 472 4,734 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.4% top token ' the' (38%) | t=0.25: loss x0.82 acc 14.6% (input 0.2%) | t=0.5: loss x0.41 acc 58.6% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 16000 loss 2.537e+00 batch (67,) len 121 4,746 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.4% top token ' the' (28%) | t=0.25: loss x0.82 acc 14.6% (input 0.2%) | t=0.5: loss x0.40 acc 60.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 16050 loss 1.492e+00 batch (17,) len 477 4,592 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.9% top token ' the' (29%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.39 acc 62.5% (input 54.1%) | t=0.75: loss x0.00 acc 100.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 16100 loss 2.179e+00 batch (16,) len 496 4,569 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.2% top token ' the' (28%) | t=0.25: loss x0.81 acc 14.5% (input 0.2%) | t=0.5: loss x0.39 acc 62.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 16150 loss 2.559e+00 batch (32,) len 251 4,621 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.7% top token ' the' (24%) | t=0.25: loss x0.82 acc 15.5% (input 0.2%) | t=0.5: loss x0.40 acc 60.9% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 16200 loss 2.790e+00 batch (49,) len 167 4,606 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.9% top token ' the' (23%) | t=0.25: loss x0.82 acc 14.1% (input 0.2%) | t=0.5: loss x0.39 acc 61.8% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 16250 loss 2.680e+00 batch (122,) len 67 4,621 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.9% top token ' the' (20%) | t=0.25: loss x0.81 acc 15.0% (input 0.2%) | t=0.5: loss x0.40 acc 60.4% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 16300 loss 2.601e+00 batch (36,) len 223 4,677 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.2% top token ' the' (30%) | t=0.25: loss x0.81 acc 13.3% (input 0.2%) | t=0.5: loss x0.39 acc 61.5% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 16350 loss 2.830e+00 batch (170,) len 48 4,660 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.7% top token '.' (20%) | t=0.25: loss x0.81 acc 15.6% (input 0.2%) | t=0.5: loss x0.38 acc 63.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 16400 loss 2.652e+00 batch (23,) len 347 4,676 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.4% top token ',' (22%) | t=0.25: loss x0.82 acc 14.1% (input 0.2%) | t=0.5: loss x0.39 acc 61.5% (input 54.1%) | t=0.75: loss x0.00 acc 100.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 16450 loss 2.393e+00 batch (78,) len 104 4,685 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.0% top token ' the' (35%) | t=0.25: loss x0.82 acc 13.5% (input 0.2%) | t=0.5: loss x0.39 acc 62.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 16500 loss 2.869e+00 batch (106,) len 77 4,653 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.4% top token ' the' (26%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.41 acc 59.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 16550 loss 2.374e+00 batch (37,) len 220 4,498 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.7% top token ' the' (29%) | t=0.25: loss x0.82 acc 14.1% (input 0.2%) | t=0.5: loss x0.40 acc 60.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 16600 loss 2.366e+00 batch (23,) len 354 4,683 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.0% top token ' the' (36%) | t=0.25: loss x0.82 acc 13.5% (input 0.2%) | t=0.5: loss x0.41 acc 58.9% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 16650 loss 2.155e+00 batch (28,) len 287 4,698 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 7.7% top token ',' (22%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.40 acc 62.0% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 16700 loss 2.255e+00 batch (92,) len 89 4,617 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.6% top token ' the' (24%) | t=0.25: loss x0.82 acc 14.1% (input 0.2%) | t=0.5: loss x0.40 acc 61.3% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 16750 loss 2.492e+00 batch (28,) len 290 4,613 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.6% top token ' the' (35%) | t=0.25: loss x0.82 acc 14.5% (input 0.2%) | t=0.5: loss x0.40 acc 59.9% (input 54.1%) | t=0.75: loss x0.00 acc 99.2% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 16800 loss 2.259e+00 batch (74,) len 110 4,701 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.0% top token ' the' (24%) | t=0.25: loss x0.82 acc 13.5% (input 0.2%) | t=0.5: loss x0.40 acc 59.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 16850 loss 2.666e+00 batch (64,) len 128 4,570 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.4% top token ',' (24%) | t=0.25: loss x0.83 acc 12.7% (input 0.2%) | t=0.5: loss x0.40 acc 59.4% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 16900 loss 2.844e+00 batch (27,) len 294 4,613 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.4% top token '.' (27%) | t=0.25: loss x0.83 acc 13.5% (input 0.2%) | t=0.5: loss x0.39 acc 61.3% (input 54.1%) | t=0.75: loss x0.00 acc 100.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 16950 loss 2.630e+00 batch (20,) len 402 4,654 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.4% top token ' the' (24%) | t=0.25: loss x0.83 acc 12.3% (input 0.2%) | t=0.5: loss x0.39 acc 62.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 17000 loss 2.435e+00 batch (18,) len 448 4,622 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.4% top token '.' (25%) | t=0.25: loss x0.82 acc 14.5% (input 0.2%) | t=0.5: loss x0.39 acc 62.5% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 17050 loss 1.786e+00 batch (16,) len 506 4,587 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.9% top token '.' (33%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.40 acc 59.9% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 17100 loss 1.547e+00 batch (25,) len 317 4,583 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.4% top token ' the' (41%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.40 acc 59.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 17150 loss 2.346e+00 batch (44,) len 184 4,639 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.0% top token ' the' (25%) | t=0.25: loss x0.82 acc 15.6% (input 0.2%) | t=0.5: loss x0.40 acc 60.7% (input 54.1%) | t=0.75: loss x0.00 acc 100.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 17200 loss 3.047e+00 batch (18,) len 449 4,641 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.2% top token ' the' (28%) | t=0.25: loss x0.82 acc 15.1% (input 0.2%) | t=0.5: loss x0.38 acc 62.5% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 17250 loss 3.173e+00 batch (455,) len 18 4,549 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.2% top token ' the' (22%) | t=0.25: loss x0.82 acc 15.6% (input 0.2%) | t=0.5: loss x0.39 acc 62.8% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 17300 loss 2.643e+00 batch (33,) len 241 4,565 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.7% top token ' the' (20%) | t=0.25: loss x0.82 acc 15.1% (input 0.2%) | t=0.5: loss x0.39 acc 62.3% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 17350 loss 1.920e+00 batch (18,) len 451 4,590 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.1% top token ',' (35%) | t=0.25: loss x0.83 acc 15.0% (input 0.2%) | t=0.5: loss x0.39 acc 62.3% (input 54.1%) | t=0.75: loss x0.00 acc 100.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 17400 loss 2.346e+00 batch (30,) len 271 4,555 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 7.9% top token '.' (22%) | t=0.25: loss x0.82 acc 14.3% (input 0.2%) | t=0.5: loss x0.39 acc 61.5% (input 54.1%) | t=0.75: loss x0.00 acc 100.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 17450 loss 2.904e+00 batch (49,) len 165 4,598 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 7.9% top token ' the' (37%) | t=0.25: loss x0.83 acc 14.1% (input 0.2%) | t=0.5: loss x0.40 acc 59.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 17500 loss 2.438e+00 batch (84,) len 97 4,484 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.6% top token ' the' (42%) | t=0.25: loss x0.82 acc 13.5% (input 0.2%) | t=0.5: loss x0.39 acc 61.3% (input 54.1%) | t=0.75: loss x0.01 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 17550 loss 2.689e+00 batch (41,) len 197 4,407 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.2% top token '.' (37%) | t=0.25: loss x0.83 acc 14.1% (input 0.2%) | t=0.5: loss x0.40 acc 59.4% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 17600 loss 2.815e+00 batch (372,) len 22 4,582 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.6% top token ' the' (25%) | t=0.25: loss x0.82 acc 14.1% (input 0.2%) | t=0.5: loss x0.40 acc 60.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 17650 loss 2.391e+00 batch (186,) len 44 4,570 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.6% top token ' the' (21%) | t=0.25: loss x0.82 acc 13.8% (input 0.2%) | t=0.5: loss x0.39 acc 60.9% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 17700 loss 2.315e+00 batch (16,) len 507 4,647 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.7% top token '.' (23%) | t=0.25: loss x0.82 acc 14.3% (input 0.2%) | t=0.5: loss x0.40 acc 60.2% (input 54.1%) | t=0.75: loss x0.00 acc 100.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 17750 loss 2.519e+00 batch (25,) len 322 4,631 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.6% top token ' the' (24%) | t=0.25: loss x0.82 acc 13.7% (input 0.2%) | t=0.5: loss x0.39 acc 60.9% (input 54.1%) | t=0.75: loss x0.00 acc 100.0% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 17800 loss 2.921e+00 batch (38,) len 215 4,595 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.1% top token ' the' (32%) | t=0.25: loss x0.82 acc 14.1% (input 0.2%) | t=0.5: loss x0.39 acc 62.5% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 17850 loss 2.313e+00 batch (46,) len 177 4,721 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.7% top token ',' (33%) | t=0.25: loss x0.82 acc 14.6% (input 0.2%) | t=0.5: loss x0.39 acc 61.5% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 17900 loss 1.294e+00 batch (22,) len 359 4,724 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.2% top token ' the' (38%) | t=0.25: loss x0.81 acc 14.5% (input 0.2%) | t=0.5: loss x0.39 acc 62.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 17950 loss 2.348e+00 batch (33,) len 244 4,544 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.2% top token ',' (25%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.39 acc 61.3% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 18000 loss 3.316e+00 batch (25,) len 316 4,607 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 6.9% top token ' the' (25%) | t=0.25: loss x0.82 acc 14.1% (input 0.2%) | t=0.5: loss x0.39 acc 62.5% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 18050 loss 2.426e+00 batch (23,) len 352 4,653 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 7.2% top token '.' (27%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.39 acc 61.8% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 18100 loss 2.020e+00 batch (40,) len 202 4,605 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.1% top token ' the' (32%) | t=0.25: loss x0.82 acc 15.0% (input 0.2%) | t=0.5: loss x0.39 acc 61.0% (input 54.1%) | t=0.75: loss x0.00 acc 100.0% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 18150 loss 2.618e+00 batch (126,) len 65 4,590 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 7.6% top token ',' (26%) | t=0.25: loss x0.82 acc 16.1% (input 0.2%) | t=0.5: loss x0.39 acc 61.0% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 18200 loss 1.834e+00 batch (20,) len 407 4,658 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 7.2% top token ' the' (40%) | t=0.25: loss x0.82 acc 13.5% (input 0.2%) | t=0.5: loss x0.39 acc 58.9% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 18250 loss 2.509e+00 batch (46,) len 177 4,545 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 7.6% top token ' the' (31%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.38 acc 62.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 18300 loss 2.219e+00 batch (32,) len 251 4,640 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 9.0% top token ',' (26%) | t=0.25: loss x0.82 acc 16.4% (input 0.2%) | t=0.5: loss x0.39 acc 61.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 18350 loss 2.806e+00 batch (48,) len 168 4,612 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 7.7% top token ' the' (32%) | t=0.25: loss x0.82 acc 15.5% (input 0.2%) | t=0.5: loss x0.39 acc 61.3% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 18400 loss 1.720e+00 batch (27,) len 303 4,629 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.90 acc 8.7% top token ',' (25%) | t=0.25: loss x0.82 acc 16.0% (input 0.2%) | t=0.5: loss x0.39 acc 61.8% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 18450 loss 3.382e+00 batch (17,) len 475 4,627 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.6% top token ' the' (30%) | t=0.25: loss x0.82 acc 14.3% (input 0.2%) | t=0.5: loss x0.39 acc 61.8% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 18500 loss 2.776e+00 batch (16,) len 511 4,660 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.9% top token ' the' (34%) | t=0.25: loss x0.82 acc 15.6% (input 0.2%) | t=0.5: loss x0.38 acc 63.5% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 18550 loss 2.233e+00 batch (63,) len 129 4,711 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.4% top token ' the' (39%) | t=0.25: loss x0.81 acc 15.5% (input 0.2%) | t=0.5: loss x0.40 acc 60.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 18600 loss 2.136e+00 batch (16,) len 482 4,539 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.6% top token ' the' (30%) | t=0.25: loss x0.81 acc 16.3% (input 0.2%) | t=0.5: loss x0.38 acc 63.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 18650 loss 2.222e+00 batch (16,) len 492 4,615 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.9% top token ' the' (25%) | t=0.25: loss x0.82 acc 16.3% (input 0.2%) | t=0.5: loss x0.38 acc 62.8% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 18700 loss 2.769e+00 batch (18,) len 433 4,584 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.6% top token ' the' (27%) | t=0.25: loss x0.82 acc 15.6% (input 0.2%) | t=0.5: loss x0.37 acc 64.1% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 18750 loss 2.160e+00 batch (33,) len 241 4,595 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.9% top token ' the' (41%) | t=0.25: loss x0.82 acc 15.6% (input 0.2%) | t=0.5: loss x0.38 acc 61.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 18800 loss 2.956e+00 batch (88,) len 93 4,652 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.9% top token ' the' (44%) | t=0.25: loss x0.81 acc 16.3% (input 0.2%) | t=0.5: loss x0.38 acc 64.0% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 18850 loss 2.250e+00 batch (23,) len 348 4,636 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 7.6% top token ' the' (35%) | t=0.25: loss x0.82 acc 15.6% (input 0.2%) | t=0.5: loss x0.39 acc 61.8% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 18900 loss 3.266e+00 batch (17,) len 480 4,536 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.4% top token ' the' (27%) | t=0.25: loss x0.82 acc 15.6% (input 0.2%) | t=0.5: loss x0.38 acc 62.3% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 18950 loss 2.666e+00 batch (46,) len 177 4,584 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.9% top token ' the' (31%) | t=0.25: loss x0.82 acc 15.6% (input 0.2%) | t=0.5: loss x0.38 acc 62.5% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 19000 loss 2.505e+00 batch (19,) len 412 4,675 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.0% top token ' the' (33%) | t=0.25: loss x0.82 acc 14.8% (input 0.2%) | t=0.5: loss x0.39 acc 61.0% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 19050 loss 3.146e+00 batch (56,) len 145 4,516 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.2% top token ' the' (40%) | t=0.25: loss x0.82 acc 15.6% (input 0.2%) | t=0.5: loss x0.38 acc 62.8% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 19100 loss 2.921e+00 batch (30,) len 272 4,578 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.6% top token ' the' (34%) | t=0.25: loss x0.82 acc 16.0% (input 0.2%) | t=0.5: loss x0.37 acc 63.0% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 19150 loss 1.498e+00 batch (20,) len 402 4,652 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.2% top token ' the' (29%) | t=0.25: loss x0.81 acc 16.6% (input 0.2%) | t=0.5: loss x0.38 acc 62.3% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 19200 loss 1.283e+00 batch (18,) len 446 4,469 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.7% top token ' the' (38%) | t=0.25: loss x0.81 acc 15.5% (input 0.2%) | t=0.5: loss x0.37 acc 66.0% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 19250 loss 2.578e+00 batch (282,) len 29 4,645 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.2% top token ' the' (26%) | t=0.25: loss x0.81 acc 16.1% (input 0.2%) | t=0.5: loss x0.38 acc 62.5% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 19300 loss 2.203e+00 batch (20,) len 409 4,584 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.4% top token '.' (29%) | t=0.25: loss x0.81 acc 15.8% (input 0.2%) | t=0.5: loss x0.38 acc 62.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 19350 loss 2.416e+00 batch (167,) len 49 4,479 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.1% top token ' the' (30%) | t=0.25: loss x0.81 acc 16.1% (input 0.2%) | t=0.5: loss x0.37 acc 63.0% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 19400 loss 1.940e+00 batch (59,) len 138 4,569 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.2% top token ' the' (38%) | t=0.25: loss x0.81 acc 16.0% (input 0.2%) | t=0.5: loss x0.39 acc 61.8% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 19450 loss 2.937e+00 batch (77,) len 106 4,689 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.4% top token '.' (24%) | t=0.25: loss x0.81 acc 15.8% (input 0.2%) | t=0.5: loss x0.38 acc 61.3% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 19500 loss 2.624e+00 batch (151,) len 54 4,681 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 9.4% top token ' the' (30%) | t=0.25: loss x0.81 acc 17.1% (input 0.2%) | t=0.5: loss x0.40 acc 59.5% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 19550 loss 2.173e+00 batch (32,) len 254 4,728 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 8.7% top token ' the' (34%) | t=0.25: loss x0.81 acc 15.8% (input 0.2%) | t=0.5: loss x0.38 acc 62.7% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 19600 loss 2.531e+00 batch (25,) len 327 4,608 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.7% top token ' the' (29%) | t=0.25: loss x0.81 acc 15.8% (input 0.2%) | t=0.5: loss x0.39 acc 61.5% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 19650 loss 2.892e+00 batch (21,) len 380 4,624 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.7% top token ' the' (29%) | t=0.25: loss x0.81 acc 16.3% (input 0.2%) | t=0.5: loss x0.38 acc 62.8% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 19700 loss 2.595e+00 batch (41,) len 196 4,575 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.4% top token ' the' (26%) | t=0.25: loss x0.81 acc 16.8% (input 0.2%) | t=0.5: loss x0.38 acc 65.0% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 19750 loss 2.831e+00 batch (41,) len 196 4,589 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.9% top token ',' (26%) | t=0.25: loss x0.81 acc 16.1% (input 0.2%) | t=0.5: loss x0.38 acc 64.0% (input 54.1%) | t=0.75: loss x0.00 acc 99.8% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 19800 loss 2.003e+00 batch (32,) len 255 4,701 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.5% top token ' the' (28%) | t=0.25: loss x0.81 acc 16.1% (input 0.2%) | t=0.5: loss x0.38 acc 62.0% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 19850 loss 2.070e+00 batch (47,) len 174 4,513 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.5% top token ' the' (34%) | t=0.25: loss x0.82 acc 16.3% (input 0.2%) | t=0.5: loss x0.38 acc 64.1% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 19900 loss 1.764e+00 batch (43,) len 187 4,469 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.9% top token ' the' (30%) | t=0.25: loss x0.81 acc 15.6% (input 0.2%) | t=0.5: loss x0.37 acc 65.5% (input 54.1%) | t=0.75: loss x0.00 acc 99.5% (input 100.0%) | t=0.9: loss x0.00 acc 99.8% (input 100.0%)
+step 19950 loss 2.406e+00 batch (18,) len 435 4,553 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.88 acc 9.2% top token ' the' (39%) | t=0.25: loss x0.81 acc 16.1% (input 0.2%) | t=0.5: loss x0.37 acc 63.2% (input 54.1%) | t=0.75: loss x0.00 acc 99.7% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
+step 20000 loss 2.477e+00 batch (221,) len 37 4,638 tok/s | peak mem 80.2 GB
+  eval t=0.0: loss x0.89 acc 8.7% top token ' the' (36%) | t=0.25: loss x0.81 acc 16.1% (input 0.2%) | t=0.5: loss x0.37 acc 61.5% (input 54.1%) | t=0.75: loss x0.00 acc 99.3% (input 100.0%) | t=0.9: loss x0.00 acc 100.0% (input 100.0%)
