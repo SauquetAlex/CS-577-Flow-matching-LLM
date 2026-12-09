@@ -6,11 +6,38 @@ A pretrained Qwen3.5 is fine-tuned to generate text 16 tokens at a time: each bl
 
 ## Setup
 
-Install [uv](https://docs.astral.sh/uv/), then run:
+Target environment: the `nvidia/cuda:13.1.2-cudnn-devel-ubuntu24.04` container with [uv](https://docs.astral.sh/uv/) installed and an NVIDIA GPU. From the repo root:
 
 ```bash
-uv sync --locked
+bash setup.sh
 ```
+
+`setup.sh`:
+
+1. runs `uv sync --locked`, which downloads Python 3.14 (the container doesn't have it) and installs the exact dependency versions in `uv.lock` into `.venv/` (on Linux, PyTorch 2.15 built for CUDA 13; a few GB);
+2. writes `.env` with `FLOWLM_DEVICE=cuda` if `nvidia-smi` sees a GPU, else `FLOWLM_DEVICE=cpu` (an existing `.env` is kept; see [Choosing the device](#choosing-the-device));
+3. checks that PyTorch imports and, on `cuda`, that it sees the GPU.
+
+Every command below is run from the repo root through `uv run`, which uses `.venv/`. Network access is needed: the base model, OpenWebText shards and the GPT-2 Large judge used by the metrics are downloaded from the Hugging Face Hub on first use (no account needed).
+
+## Quick start
+
+Check the install with the fast tests (tiny random model, no download, under a minute):
+
+```bash
+uv run pytest
+```
+
+A short end-to-end run on the GPU, using the 0.8B model and the same settings as the 4B runs below: train for 200 steps on 2,000 OpenWebText documents, then run the quick evaluation (64 prompts). This needs a GPU with ~16 GB of memory (the 0.8B ablations peaked at 13 GB with these settings). 200 steps is far too few for good text; the run only shows the pipeline working.
+
+```bash
+uv run python -m flowlm.training.train --output lm_head --bidirectional --autocast --grad-ckpt \
+    --window-len 512 --tokens-per-batch 2048 --noise-scale 11.3 --steps 200 --warmup-steps 20 \
+    --num-docs 2000 --log-every 20 --out-dir runs/smoke
+uv run python -m flowlm.eval.run_eval --ckpt runs/smoke --quick    # -> runs/smoke/eval_quick.json
+```
+
+Training prints the loss and held-out denoising accuracy every `--log-every` steps and saves `runs/smoke/model.pt`. Reproducing the reported 4B numbers takes ~10 h of training per run on an H200 ([Training](#training)). The trained checkpoints are not included (they are 16 GB each), but every number reported below is in `results/` with its training log.
 
 ## Loading the model
 
